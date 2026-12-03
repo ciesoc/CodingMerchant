@@ -14,7 +14,7 @@ int main() {
             CM_MARK(arr, i, i, {}, "Lower buy price found");
         } else if (profit > maxProfit) {
             maxProfit = profit; buyIdx = minIdx; sellIdx = i;
-            CM_SORTED(arr, std::vector<int>{buyIdx, sellIdx}, "New max profit");
+            CM_SORTED(arr, (std::vector<int>{buyIdx, sellIdx}), "New max profit");
         }
     }
     std::vector<int> fin;

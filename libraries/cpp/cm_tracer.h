@@ -125,11 +125,11 @@ inline void trace(
 } // namespace cm
 
 #define CM_INIT(arr, msg) cm::trace("init", (arr), {}, {}, -1, (msg))
-#define CM_COMPARE(arr, a, b, sorted, msg) cm::trace("compare", (arr), {(a), (b)}, (sorted), -1, (msg))
-#define CM_SWAP(arr, a, b, sorted, msg) cm::trace("swap", (arr), {(a), (b)}, (sorted), -1, (msg))
-#define CM_SET(arr, idx, sorted, msg) cm::trace("set", (arr), {(idx)}, (sorted), -1, (msg))
-#define CM_MARK(arr, idx, pivot, sorted, msg) cm::trace("mark", (arr), {(idx)}, (sorted), (pivot), (msg))
-#define CM_SORTED(arr, sorted, msg) cm::trace("sorted", (arr), {}, (sorted), -1, (msg))
-#define CM_DONE(arr, sorted, msg) cm::trace("done", (arr), {}, (sorted), -1, (msg))
+#define CM_COMPARE(arr, a, b, sorted, msg) cm::trace("compare", (arr), {(a), (b)}, sorted, -1, (msg))
+#define CM_SWAP(arr, a, b, sorted, msg) cm::trace("swap", (arr), {(a), (b)}, sorted, -1, (msg))
+#define CM_SET(arr, idx, sorted, msg) cm::trace("set", (arr), {(idx)}, sorted, -1, (msg))
+#define CM_MARK(arr, idx, pivot, sorted, msg) cm::trace("mark", (arr), {(idx)}, sorted, (pivot), (msg))
+#define CM_SORTED(arr, sorted, msg) cm::trace("sorted", (arr), {}, sorted, -1, (msg))
+#define CM_DONE(arr, sorted, msg) cm::trace("done", (arr), {}, sorted, -1, (msg))
 
 #endif // CM_TRACER_H
