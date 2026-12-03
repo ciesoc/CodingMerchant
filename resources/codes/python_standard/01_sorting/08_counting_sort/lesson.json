@@ -1,0 +1,46 @@
+{
+  "title": "Counting Sort (计数排序)",
+  "title_i18n": {
+    "zh_cn": "计数排序 (Counting Sort)",
+    "zh_tw": "計數排序 (Counting Sort)",
+    "en_us": "Counting Sort"
+  },
+  "description": "Non-comparison linear-time sort that counts frequency of each key value and reconstructs the array.",
+  "difficulty": "Intermediate",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    4,
+    2,
+    2,
+    8,
+    3,
+    3,
+    1,
+    6
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "compare": [
+      3
+    ],
+    "mark": [
+      5
+    ],
+    "set": [
+      10
+    ],
+    "done": [
+      12
+    ]
+  },
+  "tags": [
+    "sorting",
+    "counting",
+    "O(n+k)"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Difference Array (差分数组区间更新)",
+  "title_i18n": {
+    "zh_cn": "差分数组区间更新 (Difference Array)",
+    "zh_tw": "差分陣列區間更新 (Difference Array)",
+    "en_us": "Difference Array Range Update"
+  },
+  "description": "Apply range additions [L..R] += delta in O(1) using difference array endpoints, then reconstruct via prefix sum.",
+  "difficulty": "Intermediate",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    10,
+    12,
+    15,
+    11,
+    18,
+    20,
+    14
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "set": [
+      3,
+      9
+    ],
+    "mark": [
+      4,
+      5
+    ],
+    "done": [
+      10
+    ]
+  },
+  "tags": [
+    "difference-array",
+    "prefix-sum",
+    "range-update"
+  ]
+}

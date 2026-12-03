@@ -1,0 +1,49 @@
+{
+  "title": "Quick Sort (快速排序)",
+  "title_i18n": {
+    "zh_cn": "快速排序 (Quick Sort)",
+    "zh_tw": "快速排序 (Quick Sort)",
+    "en_us": "Quick Sort"
+  },
+  "description": "Divide-and-conquer sorting by partitioning elements around a chosen pivot.",
+  "difficulty": "Intermediate",
+  "entry": "Main.java",
+  "user_entry": "Solution.java",
+  "language": "Java",
+  "default_input": [
+    38,
+    27,
+    43,
+    3,
+    9,
+    82,
+    10
+  ],
+  "line_map": {
+    "init": [
+      1,
+      16
+    ],
+    "mark": [
+      3
+    ],
+    "compare": [
+      6
+    ],
+    "swap": [
+      7,
+      11
+    ],
+    "sorted": [
+      12
+    ],
+    "done": [
+      22
+    ]
+  },
+  "tags": [
+    "sorting",
+    "divide-and-conquer",
+    "O(n log n)"
+  ]
+}

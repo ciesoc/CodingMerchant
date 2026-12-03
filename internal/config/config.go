@@ -11,8 +11,9 @@ import (
 
 const (
 	AppName     = "Coding Merchant"
-	AppChannel  = "Canary"
+	AppChannel  = "Alpha"
 	AppBuild    = "20261203"
+	AppTag      = "v20261203 - Alpha"
 	DefaultPort = 7963
 )
 
@@ -35,17 +36,52 @@ type RuntimeConfig struct {
 	SandboxDir       string `json:"sandbox_dir"`
 }
 
+type DeveloperFeatures struct {
+	UnderlyingCode    bool `json:"underlying_code"`
+	GeneralSandbox    bool `json:"general_sandbox"`
+	SQLiteMaintenance bool `json:"sqlite_maintenance"`
+	CustomSecurity    bool `json:"custom_security"`
+}
+
+type SecurityConfig struct {
+	Enabled      bool   `json:"enabled"`
+	PlanA        bool   `json:"plan_a"`
+	PlanB        bool   `json:"plan_b"`
+	PasswordHash string `json:"password_hash,omitempty"`
+	SessionKey   string `json:"session_key,omitempty"`
+}
+
+type NetworkConfig struct {
+	Mode               string `json:"mode"`                 // "online" | "offline"
+	ProxyType          string `json:"proxy_type"`           // "none" | "http" | "socks5"
+	ProxyURL           string `json:"proxy_url"`            // e.g. http://127.0.0.1:7890
+	GitHubReverseProxy string `json:"github_reverse_proxy"` // default https://ghfast.top/
+}
+
 type DefaultsConfig struct {
-	Language string `json:"language"`
-	Theme    string `json:"theme"`
-	Package  string `json:"package"`
+	Language          string            `json:"language"`
+	Theme             string            `json:"theme"`
+	Package           string            `json:"package"`
+	UserName          string            `json:"user_name,omitempty"`
+	DeveloperMode     bool              `json:"developer_mode"`
+	DeveloperFeatures DeveloperFeatures `json:"developer_features"`
 }
 
 type MainConfig struct {
-	App      AppConfig      `json:"app"`
-	Server   ServerConfig   `json:"server"`
-	Runtime  RuntimeConfig  `json:"runtime"`
-	Defaults DefaultsConfig `json:"defaults"`
+	Initialized bool           `json:"initialized"`
+	App         AppConfig      `json:"app"`
+	Server      ServerConfig   `json:"server"`
+	Runtime     RuntimeConfig  `json:"runtime"`
+	Defaults    DefaultsConfig `json:"defaults"`
+	Network     NetworkConfig  `json:"network"`
+	Security    SecurityConfig `json:"security"`
+}
+
+// Sanitized returns a copy safe for JSON API serialization without secret hashes/keys.
+func (c MainConfig) Sanitized() MainConfig {
+	c.Security.PasswordHash = ""
+	c.Security.SessionKey = ""
+	return c
 }
 
 type LanguagesConfig struct {
@@ -61,6 +97,7 @@ type ThemesConfig struct {
 // DefaultMainConfig returns the canonical default main.json configuration.
 func DefaultMainConfig() MainConfig {
 	return MainConfig{
+		Initialized: false,
 		App: AppConfig{
 			Name:    AppName,
 			Channel: AppChannel,
@@ -78,9 +115,27 @@ func DefaultMainConfig() MainConfig {
 			SandboxDir:       "data/sandbox",
 		},
 		Defaults: DefaultsConfig{
-			Language: "zh_cn",
-			Theme:    "Pure",
-			Package:  "cpp_standard",
+			Language:      "zh_cn",
+			Theme:         "Pure",
+			Package:       "cpp_standard",
+			DeveloperMode: false,
+			DeveloperFeatures: DeveloperFeatures{
+				UnderlyingCode:    true,
+				GeneralSandbox:    true,
+				SQLiteMaintenance: true,
+				CustomSecurity:    false,
+			},
+		},
+		Network: NetworkConfig{
+			Mode:               "online",
+			ProxyType:          "none",
+			ProxyURL:           "",
+			GitHubReverseProxy: "https://ghfast.top/",
+		},
+		Security: SecurityConfig{
+			Enabled: true,
+			PlanA:   true,
+			PlanB:   true,
 		},
 	}
 }
@@ -160,6 +215,7 @@ func (m *Manager) LoadAll() error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 
+	m.mainCfg = DefaultMainConfig()
 	if err := readJSONFile(m.MainPath(), &m.mainCfg); err != nil {
 		return fmt.Errorf("load main.json: %w", err)
 	}

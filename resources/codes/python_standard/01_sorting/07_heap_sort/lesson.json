@@ -1,0 +1,47 @@
+{
+  "title": "Heap Sort (堆排序)",
+  "title_i18n": {
+    "zh_cn": "堆排序 (Heap Sort)",
+    "zh_tw": "堆積排序 (Heap Sort)",
+    "en_us": "Heap Sort"
+  },
+  "description": "Build a binary max-heap and repeatedly extract the largest element to the end of the array.",
+  "difficulty": "Intermediate",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    19,
+    7,
+    15,
+    3,
+    25,
+    11,
+    2
+  ],
+  "line_map": {
+    "compare": [
+      4,
+      5
+    ],
+    "swap": [
+      7,
+      14
+    ],
+    "init": [
+      10,
+      11
+    ],
+    "sorted": [
+      13
+    ],
+    "done": [
+      15
+    ]
+  },
+  "tags": [
+    "sorting",
+    "heap",
+    "O(n log n)"
+  ]
+}

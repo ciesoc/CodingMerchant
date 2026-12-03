@@ -1,0 +1,49 @@
+{
+  "title": "Dutch National Flag (荷兰国旗三路划分)",
+  "title_i18n": {
+    "zh_cn": "荷兰国旗三路划分 (3-Way Partition)",
+    "zh_tw": "荷蘭國旗三路劃分 (3-Way Partition)",
+    "en_us": "Dutch National Flag (3-Way Partition)"
+  },
+  "description": "Partition elements into < mid, == mid, and > mid regions in one linear pass using three pointers.",
+  "difficulty": "Intermediate",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    2,
+    0,
+    2,
+    1,
+    1,
+    0,
+    2,
+    1,
+    0
+  ],
+  "line_map": {
+    "init": [
+      4,
+      5
+    ],
+    "compare": [
+      7,
+      9
+    ],
+    "swap": [
+      8,
+      12
+    ],
+    "mark": [
+      10
+    ],
+    "done": [
+      15
+    ]
+  },
+  "tags": [
+    "two-pointers",
+    "partition",
+    "O(n)"
+  ]
+}

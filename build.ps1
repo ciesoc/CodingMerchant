@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 $AppName = "coding-merchant"
 $CliName = "cm-cli"
 $BuildId = "20261203"
-$Channel = "Canary"
+$Channel = "Alpha"
 $OutDir  = "dist"
 
 $Platforms = @(

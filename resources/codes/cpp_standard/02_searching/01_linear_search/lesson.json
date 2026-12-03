@@ -1,0 +1,43 @@
+{
+  "title": "Linear Search (顺序查找)",
+  "title_i18n": {
+    "zh_cn": "顺序查找 (Linear Search)",
+    "zh_tw": "順序查找 (Linear Search)",
+    "en_us": "Linear Search"
+  },
+  "description": "Sequentially scan elements from left to right until the target value is located.",
+  "difficulty": "Beginner",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    18,
+    42,
+    7,
+    25,
+    63,
+    14,
+    9
+  ],
+  "line_map": {
+    "init": [
+      3,
+      4
+    ],
+    "compare": [
+      6
+    ],
+    "sorted": [
+      7
+    ],
+    "done": [
+      7,
+      10
+    ]
+  },
+  "tags": [
+    "searching",
+    "O(n)",
+    "sequential"
+  ]
+}

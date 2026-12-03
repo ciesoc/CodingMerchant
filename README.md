@@ -1,6 +1,6 @@
 # Coding Merchant
 
-> **Release Channel**: `Canary` · **Internal Build**: `20261203`  
+> **Release Channel**: `Alpha` (`v20261203 - Alpha`) · **Internal Build**: `20261203`  
 > 纯 Go 零依赖链驱动的跨平台算法可视化与沙盒实验平台。
 
 ---
@@ -114,11 +114,11 @@ CGO_ENABLED=0 go test -count=1 ./...
 
 ### GitHub Actions 自动发版
 
-项目已内置 [release.yml](file:///C:/Users/meter/GolandProjects/CodingMerchant/.github/workflows/release.yml) 工作流，推送 `v*` 或 `canary-*` 标签即可自动测试、编译 4 平台安装包并创建 GitHub Release：
+项目已内置 [release.yml](file:///C:/Users/meter/GolandProjects/CodingMerchant/.github/workflows/release.yml) 工作流，推送 `v*` 标签即可自动测试、编译 4 平台安装包并创建正式版 GitHub Release（`canary-*` 标签会自动标记为 Pre-release）：
 
 ```bash
-git tag v20261203-canary
-git push origin v20261203-canary
+git tag v20261203-alpha
+git push origin v20261203-alpha
 ```
 
 ---

@@ -1,0 +1,45 @@
+{
+  "title": "Monotonic Stack: Next Greater (单调栈下一个更大元素)",
+  "title_i18n": {
+    "zh_cn": "单调栈：下一个更大元素 (Next Greater Element)",
+    "zh_tw": "單調棧：下一個更大元素 (Next Greater Element)",
+    "en_us": "Monotonic Stack: Next Greater Element"
+  },
+  "description": "Use a decreasing monotonic stack of indices to resolve each element's next greater neighbor in O(n).",
+  "difficulty": "Intermediate",
+  "entry": "main.c",
+  "user_entry": "user.c",
+  "language": "C",
+  "default_input": [
+    4,
+    5,
+    2,
+    10,
+    8,
+    12,
+    3
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "mark": [
+      4
+    ],
+    "compare": [
+      5
+    ],
+    "set": [
+      6
+    ],
+    "done": [
+      10
+    ]
+  },
+  "tags": [
+    "monotonic-stack",
+    "stack",
+    "O(n)"
+  ]
+}

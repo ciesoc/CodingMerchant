@@ -1,0 +1,49 @@
+{
+  "title": "Quick Sort (快速排序)",
+  "title_i18n": {
+    "zh_cn": "快速排序 (Quick Sort)",
+    "zh_tw": "快速排序 (Quick Sort)",
+    "en_us": "Quick Sort"
+  },
+  "description": "Divide-and-conquer sorting by partitioning elements around a chosen pivot.",
+  "difficulty": "Intermediate",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    38,
+    27,
+    43,
+    3,
+    9,
+    82,
+    10
+  ],
+  "line_map": {
+    "mark": [
+      2
+    ],
+    "compare": [
+      5
+    ],
+    "swap": [
+      6,
+      8
+    ],
+    "sorted": [
+      9
+    ],
+    "init": [
+      11,
+      12
+    ],
+    "done": [
+      15
+    ]
+  },
+  "tags": [
+    "sorting",
+    "divide-and-conquer",
+    "O(n log n)"
+  ]
+}

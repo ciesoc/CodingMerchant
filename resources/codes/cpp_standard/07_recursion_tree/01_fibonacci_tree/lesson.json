@@ -1,0 +1,28 @@
+{
+  "title": "Fibonacci Recursion Tree (斐波那契递归二叉树)",
+  "title_i18n": {
+    "zh_cn": "斐波那契递归二叉树 (Fibonacci Tree)",
+    "zh_tw": "費波那契遞迴二元樹 (Fibonacci Tree)",
+    "en_us": "Fibonacci Recursion Binary Tree"
+  },
+  "description": "Visualize the binary recursion call tree of fib(n) = fib(n-1) + fib(n-2), showing overlapping subproblems and bottom-up return values.",
+  "difficulty": "Beginner",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [5],
+  "line_map": {
+    "init": [1],
+    "compare": [2],
+    "sorted": [3],
+    "mark": [5, 6],
+    "set": [7],
+    "done": [7]
+  },
+  "tags": [
+    "recursion",
+    "binary-tree",
+    "fibonacci",
+    "O(2^n)"
+  ]
+}

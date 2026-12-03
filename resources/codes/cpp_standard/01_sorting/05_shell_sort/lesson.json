@@ -1,0 +1,47 @@
+{
+  "title": "Shell Sort (希尔排序)",
+  "title_i18n": {
+    "zh_cn": "希尔排序 (Shell Sort)",
+    "zh_tw": "希爾排序 (Shell Sort)",
+    "en_us": "Shell Sort"
+  },
+  "description": "Generalization of insertion sort that compares and shifts elements separated by shrinking gaps.",
+  "difficulty": "Intermediate",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    35,
+    33,
+    42,
+    10,
+    14,
+    19,
+    27,
+    44
+  ],
+  "line_map": {
+    "init": [
+      3,
+      4
+    ],
+    "mark": [
+      5
+    ],
+    "compare": [
+      9
+    ],
+    "set": [
+      10,
+      13
+    ],
+    "done": [
+      16
+    ]
+  },
+  "tags": [
+    "sorting",
+    "gap-sequence",
+    "in-place"
+  ]
+}

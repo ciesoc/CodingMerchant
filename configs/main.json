@@ -1,7 +1,8 @@
 {
+  "initialized": true,
   "app": {
     "name": "Coding Merchant",
-    "channel": "Canary",
+    "channel": "Alpha",
     "build": "20261203"
   },
   "server": {
@@ -17,7 +18,27 @@
   },
   "defaults": {
     "language": "zh_cn",
-    "theme": "Pure",
-    "package": "cpp_standard"
+    "theme": "MaterialYou",
+    "package": "cpp_standard",
+    "user_name": "Ciesoc",
+    "developer_mode": true,
+    "developer_features": {
+      "underlying_code": true,
+      "general_sandbox": true,
+      "sqlite_maintenance": true,
+      "custom_security": true
+    }
+  },
+  "network": {
+    "mode": "online",
+    "proxy_type": "none",
+    "proxy_url": "",
+    "github_reverse_proxy": "https://ghfast.top/"
+  },
+  "security": {
+    "enabled": true,
+    "plan_a": true,
+    "plan_b": true,
+    "session_key": "2f5512123362d8f6ac96e2e0816d11ff65ae4a7a68bc265191c837229b925f76"
   }
 }

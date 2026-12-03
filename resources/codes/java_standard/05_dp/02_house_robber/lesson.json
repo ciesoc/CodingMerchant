@@ -1,0 +1,43 @@
+{
+  "title": "House Robber DP (打家劫舍动态规划)",
+  "title_i18n": {
+    "zh_cn": "打家劫舍动态规划 (House Robber)",
+    "zh_tw": "打家劫舍動態規劃 (House Robber)",
+    "en_us": "House Robber DP"
+  },
+  "description": "Choose between robbing current house (dp[i-2] + val[i]) or skipping (dp[i-1]) without triggering adjacent alarms.",
+  "difficulty": "Intermediate",
+  "entry": "Main.java",
+  "user_entry": "Solution.java",
+  "language": "Java",
+  "default_input": [
+    2,
+    7,
+    9,
+    3,
+    1,
+    8,
+    4
+  ],
+  "line_map": {
+    "init": [
+      1,
+      3
+    ],
+    "set": [
+      5,
+      8
+    ],
+    "compare": [
+      7
+    ],
+    "done": [
+      10
+    ]
+  },
+  "tags": [
+    "dp",
+    "decision",
+    "O(n)"
+  ]
+}

@@ -5,10 +5,44 @@
     "zh_tw": "選擇排序 (Selection Sort)",
     "en_us": "Selection Sort"
   },
-  "description": "Find the minimum element from the unsorted region in each pass and swap it to the front.",
+  "description": "Repeatedly select the minimum element from the unsorted suffix and place it at the front.",
   "difficulty": "Beginner",
   "entry": "main.cpp",
+  "user_entry": "user.cpp",
   "language": "C++",
-  "default_input": [29, 10, 14, 37, 13, 45, 8],
-  "tags": ["sorting", "O(n^2)", "selection"]
+  "default_input": [
+    29,
+    10,
+    14,
+    37,
+    13,
+    55,
+    8
+  ],
+  "line_map": {
+    "init": [
+      4,
+      5
+    ],
+    "sorted": [
+      6
+    ],
+    "compare": [
+      9
+    ],
+    "mark": [
+      10
+    ],
+    "swap": [
+      14
+    ],
+    "done": [
+      17
+    ]
+  },
+  "tags": [
+    "sorting",
+    "O(n^2)",
+    "in-place"
+  ]
 }

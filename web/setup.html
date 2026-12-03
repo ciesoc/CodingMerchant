@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome · Coding Merchant</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <link rel="stylesheet" href="/css/base.css">
+  <link id="cm-theme-css" rel="stylesheet" href="/resources/themes/MaterialYou/theme.css">
+</head>
+<body class="cm-setup-body">
+  <main class="cm-setup-stage" aria-live="polite">
+    <div>
+      <div class="cm-setup-progress" id="cm-setup-dots"></div>
+
+      <!-- Step 0: iPhone-style Hello Animation -->
+      <section class="cm-setup-step" data-step="0">
+        <div class="cm-hello-wrap">
+          <img class="cm-about-logo" src="/assets/logo.jpg" alt="Coding Merchant" style="width:74px;height:74px;margin-bottom:6px;">
+          <div id="cm-hello-word" class="cm-hello-word">Hello</div>
+          <p id="cm-hello-sub" style="margin:6px 0 26px;font-size:15px;color:var(--cm-text-secondary);">Coding Merchant · 算法过程动态演示与沙盒实验平台</p>
+          <button type="button" id="cm-hello-start-btn" class="cm-btn cm-btn-primary" style="height:44px;padding:0 28px;font-size:15px;font-weight:600;">
+            <span data-i18n="setup.next">下一步</span> →
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 1: Language & Theme -->
+      <section class="cm-setup-step" data-step="1" style="display:none;">
+        <h1 class="cm-setup-step-title" data-i18n="setup.step_lang_theme">选择语言与外观主题</h1>
+        <p class="cm-setup-step-desc" data-i18n="setup.step_lang_theme_desc">挑选你偏好的界面语言与 Material 设计主题，点击卡片即可实时预览效果。</p>
+
+        <div style="margin-bottom:16px;">
+          <div style="font-size:12.5px;font-weight:600;color:var(--cm-text-secondary);margin-bottom:8px;" data-i18n="nav.language">语言</div>
+          <div id="cm-setup-langs" class="cm-setup-choice-grid"></div>
+        </div>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:600;color:var(--cm-text-secondary);margin-bottom:8px;" data-i18n="nav.theme">主题</div>
+          <div id="cm-setup-themes" class="cm-setup-choice-grid"></div>
+        </div>
+      </section>
+
+      <!-- Step 2: Version Check & Bottom-Left Proxy -->
+      <section class="cm-setup-step" data-step="2" style="display:none;">
+        <h1 class="cm-setup-step-title" data-i18n="setup.step_update">版本检测与网络代理</h1>
+        <p class="cm-setup-step-desc" data-i18n="setup.step_update_desc">检测 GitHub 仓库 ciesoc/coding-merchant 的最新发布标签，可在下方配置网络代理或 GitHub 反向代理。</p>
+
+        <div class="cm-card" style="background:var(--cm-bg-elevated);margin-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <div style="font-size:12px;color:var(--cm-text-muted);" data-i18n="setup.current_ver">当前版本</div>
+              <div style="font-size:15px;font-weight:600;font-family:var(--cm-font-mono);" id="cm-setup-cur-ver">v20261203 - Alpha</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:12px;color:var(--cm-text-muted);" data-i18n="setup.latest_ver">仓库最新版本</div>
+              <div style="font-size:15px;font-weight:600;font-family:var(--cm-font-mono);" id="cm-setup-latest-ver">...</div>
+            </div>
+          </div>
+          <div id="cm-setup-update-banner" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--cm-border-subtle);">
+            <span id="cm-setup-update-status" class="cm-chip" data-i18n="setup.checking">正在检测最新版本...</span>
+            <div id="cm-setup-update-actions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <!-- Bottom-left Proxy & GitHub Reverse Proxy Panel -->
+        <div class="cm-setup-proxy-dock">
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px;" data-i18n="setup.proxy_title">代理与 GitHub 反向代理</div>
+          <div class="cm-form-grid" style="grid-template-columns:180px 1fr;gap:12px;">
+            <label class="cm-field">
+              <span data-i18n="setup.proxy_type">代理协议</span>
+              <select id="cm-proxy-type" class="cm-select" style="height:38px;">
+                <option value="none">Direct (None)</option>
+                <option value="http">HTTP Proxy</option>
+                <option value="socks5">SOCKS5 Proxy</option>
+              </select>
+            </label>
+            <label class="cm-field">
+              <span data-i18n="setup.proxy_addr">代理地址</span>
+              <input id="cm-proxy-url" type="text" class="cm-input" style="height:38px;" placeholder="127.0.0.1:7890">
+            </label>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:12px;margin-top:12px;flex-wrap:wrap;">
+            <label class="cm-field" style="flex:1;min-width:220px;">
+              <span data-i18n="setup.github_rev_proxy">GitHub 反向代理</span>
+              <input id="cm-rev-proxy" type="url" class="cm-input" style="height:38px;" value="https://ghfast.top/" placeholder="https://ghfast.top/">
+            </label>
+            <button type="button" id="cm-proxy-confirm-btn" class="cm-btn cm-btn-primary" style="height:38px;flex-shrink:0;" data-i18n="setup.proxy_confirm">确认并重新检测</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Online vs Offline Mode -->
+      <section class="cm-setup-step" data-step="3" style="display:none;">
+        <h1 class="cm-setup-step-title" data-i18n="setup.step_mode">选择运行模式</h1>
+        <p class="cm-setup-step-desc" data-i18n="setup.step_mode_desc">决定 Coding Merchant 如何获取算法课程包、主题与扩展资源。</p>
+
+        <div class="cm-setup-choice-grid" id="cm-setup-modes">
+          <button type="button" class="cm-setup-choice-card is-selected" data-mode="online">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <strong style="font-size:16px;" data-i18n="setup.mode_online">在线模式</strong>
+              <span class="cm-chip cm-chip-ok">Online</span>
+            </div>
+            <div style="font-size:13px;color:var(--cm-text-secondary);line-height:1.55;" data-i18n="setup.mode_online_desc">支持检测 GitHub 更新，并可从官方广场下载获取代码包、主题外观与扩展插件。</div>
+          </button>
+
+          <button type="button" class="cm-setup-choice-card" data-mode="offline">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <strong style="font-size:16px;" data-i18n="setup.mode_offline">离线模式</strong>
+              <span class="cm-chip">Offline</span>
+            </div>
+            <div style="font-size:13px;color:var(--cm-text-secondary);line-height:1.55;" data-i18n="setup.mode_offline_desc">不主动发起远程资源请求，仅使用本地资源目录与本地导入的内容。</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 4: Security Password (Skippable) -->
+      <section class="cm-setup-step" data-step="4" style="display:none;">
+        <h1 class="cm-setup-step-title" data-i18n="setup.step_security">设置安全保护密码</h1>
+        <p class="cm-setup-step-desc" data-i18n="setup.step_security_desc">保护开发者选项、安全防护总开关及系统初始化入口；也可选择跳过，保持完全开放。</p>
+
+        <div id="cm-setup-existing-pwd-note" class="cm-chip cm-chip-ok" style="display:none;margin-bottom:14px;">
+          已保留历史安全密码：留空点击「下一步」保持原密码，或输入新密码覆盖，也可点击「跳过」清除限制
+        </div>
+
+        <div class="cm-form-grid">
+          <label class="cm-field">
+            <span>安全保护密码 (Security Password)</span>
+            <input id="cm-setup-pwd" type="password" class="cm-input" style="height:40px;" autocomplete="new-password">
+          </label>
+          <label class="cm-field">
+            <span>确认密码 (Confirm Password)</span>
+            <input id="cm-setup-pwd-confirm" type="password" class="cm-input" style="height:40px;" autocomplete="new-password">
+          </label>
+        </div>
+        <div id="cm-setup-pwd-err" style="min-height:18px;margin-top:10px;font-size:12.5px;color:var(--cm-danger);"></div>
+      </section>
+
+      <!-- Step 5: Preferred Name -->
+      <section class="cm-setup-step" data-step="5" style="display:none;">
+        <h1 class="cm-setup-step-title" data-i18n="setup.step_name">我们该如何称呼您？</h1>
+        <p class="cm-setup-step-desc" data-i18n="setup.step_name_desc">输入您的昵称或称呼，它将用于个性化控制台问候语。</p>
+
+        <div style="max-width:420px;margin-top:12px;">
+          <input id="cm-setup-username" type="text" class="cm-input" style="width:100%;height:44px;font-size:15px;" data-i18n-placeholder="setup.name_placeholder" placeholder="例如：Alex / 算法商人">
+        </div>
+      </section>
+
+      <!-- Step 6: Centered Greeting + Start Using -->
+      <section class="cm-setup-step" data-step="6" style="display:none;">
+        <div class="cm-hello-wrap" style="padding:48px 16px;">
+          <h1 class="cm-finish-greeting" id="cm-finish-greeting">您好，开发者</h1>
+          <p style="margin:0 0 28px;font-size:15px;color:var(--cm-text-secondary);" data-i18n="setup.finish_sub">Coding Merchant 已为您准备就绪。</p>
+          <button type="button" id="cm-setup-finish-btn" class="cm-btn cm-btn-primary" style="height:46px;padding:0 36px;font-size:15.5px;font-weight:600;" data-i18n="setup.start_using">开始使用</button>
+          <div id="cm-setup-finish-err" style="margin-top:12px;font-size:12.5px;color:var(--cm-danger);"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Wizard Navigation -->
+    <div class="cm-setup-footer" id="cm-setup-footer" style="display:none;">
+      <button type="button" id="cm-setup-prev-btn" class="cm-btn" data-i18n="setup.prev">上一步</button>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" id="cm-setup-skip-btn" class="cm-btn" style="display:none;" data-i18n="setup.skip">跳过</button>
+        <button type="button" id="cm-setup-next-btn" class="cm-btn cm-btn-primary" data-i18n="setup.next">下一步</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      const TOTAL_STEPS = 7;
+      let step = 0;
+      let tokens = {};
+      let setupState = {
+        language: 'zh_cn',
+        theme: 'MaterialYou',
+        mode: 'online',
+        proxy_type: 'none',
+        proxy_url: '',
+        github_reverse_proxy: 'https://ghfast.top/',
+        user_name: '',
+        security_password: '',
+        skip_password: false,
+        keep_existing_password: false,
+        has_existing_password: false
+      };
+      let releaseInfo = null;
+      let updateChecked = false;
+      let themesList = [];
+
+      function t(key, fallback) {
+        return Object.prototype.hasOwnProperty.call(tokens, key) ? tokens[key] : (fallback || key);
+      }
+
+      function applyI18n() {
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const k = el.getAttribute('data-i18n');
+          if (k) el.textContent = t(k, el.textContent);
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          const k = el.getAttribute('data-i18n-placeholder');
+          if (k) el.setAttribute('placeholder', t(k, el.getAttribute('placeholder')));
+        });
+        const sub = document.getElementById('cm-hello-sub');
+        if (sub) sub.textContent = 'Coding Merchant · ' + t('app.subtitle', '算法过程动态演示与沙盒实验平台');
+      }
+
+      async function loadLanguage(code) {
+        const pack = await window.CMAPI.getLanguagePack(code);
+        tokens = pack.tokens || {};
+        setupState.language = pack.code || code;
+        document.documentElement.setAttribute('lang', setupState.language.replace('_', '-'));
+        applyI18n();
+      }
+
+      function applyTheme(themeId) {
+        setupState.theme = themeId;
+        const found = themesList.find(function (th) { return th.id === themeId; });
+        const link = document.getElementById('cm-theme-css');
+        if (found && link) {
+          link.setAttribute('href', found.css_url);
+        }
+      }
+
+      // Apple Hello cycling animation
+      const helloWords = ['Hello', '你好', 'こんにちは', 'Bonjour', 'Hola', '안녕하세요', 'Hallo'];
+      let helloIdx = 0;
+      const helloEl = document.getElementById('cm-hello-word');
+      const helloTimer = setInterval(function () {
+        if (!helloEl || step !== 0) return;
+        helloEl.classList.add('is-fading');
+        setTimeout(function () {
+          helloIdx = (helloIdx + 1) % helloWords.length;
+          helloEl.textContent = helloWords[helloIdx];
+          helloEl.classList.remove('is-fading');
+        }, 320);
+      }, 2100);
+
+      function renderDots() {
+        const dots = document.getElementById('cm-setup-dots');
+        dots.innerHTML = '';
+        for (let i = 0; i < TOTAL_STEPS; i++) {
+          const d = document.createElement('span');
+          d.className = 'cm-setup-dot' + (i === step ? ' active' : (i < step ? ' done' : ''));
+          dots.appendChild(d);
+        }
+      }
+
+      function syncFooter() {
+        const footer = document.getElementById('cm-setup-footer');
+        const prevBtn = document.getElementById('cm-setup-prev-btn');
+        const skipBtn = document.getElementById('cm-setup-skip-btn');
+        const nextBtn = document.getElementById('cm-setup-next-btn');
+
+        if (step === 0 || step === 6) {
+          footer.style.display = 'none';
+          return;
+        }
+        footer.style.display = 'flex';
+        prevBtn.style.visibility = step > 0 ? 'visible' : 'hidden';
+        skipBtn.style.display = 'none';
+        nextBtn.style.display = 'inline-flex';
+
+        if (step === 2) {
+          if (releaseInfo && releaseInfo.has_update) {
+            skipBtn.style.display = 'inline-flex';
+            nextBtn.style.display = 'none';
+          } else if (releaseInfo && releaseInfo.error) {
+            skipBtn.style.display = 'inline-flex';
+          }
+        } else if (step === 4) {
+          skipBtn.style.display = 'inline-flex';
+        }
+      }
+
+      function goToStep(nextStep) {
+        step = Math.max(0, Math.min(TOTAL_STEPS - 1, nextStep));
+        document.querySelectorAll('.cm-setup-step').forEach(function (sec) {
+          sec.style.display = Number(sec.getAttribute('data-step')) === step ? 'block' : 'none';
+        });
+        renderDots();
+        if (step === 2 && !updateChecked) {
+          runVersionCheck(false);
+        }
+        if (step === 6) {
+          const name = (document.getElementById('cm-setup-username').value || '').trim() || 'Developer';
+          setupState.user_name = name;
+          document.getElementById('cm-finish-greeting').textContent = t('setup.finish_prefix', '您好，') + name;
+        }
+        syncFooter();
+      }
+
+      async function runVersionCheck(saveProxy) {
+        updateChecked = true;
+        const statusEl = document.getElementById('cm-setup-update-status');
+        const latestEl = document.getElementById('cm-setup-latest-ver');
+        const actionsEl = document.getElementById('cm-setup-update-actions');
+        const confirmBtn = document.getElementById('cm-proxy-confirm-btn');
+        const proxyType = document.getElementById('cm-proxy-type').value;
+        const proxyUrl = document.getElementById('cm-proxy-url').value.trim();
+        const revProxy = document.getElementById('cm-rev-proxy').value.trim();
+
+        setupState.proxy_type = proxyType;
+        setupState.proxy_url = proxyUrl;
+        setupState.github_reverse_proxy = revProxy;
+
+        statusEl.className = 'cm-chip';
+        statusEl.textContent = t('setup.checking', '正在检测最新版本...');
+        latestEl.textContent = '...';
+        latestEl.style.color = '';
+        actionsEl.innerHTML = '';
+        if (confirmBtn) confirmBtn.disabled = true;
+
+        try {
+          const resp = await window.CMAPI.checkSetupUpdate({
+            proxy_type: proxyType,
+            proxy_url: proxyUrl,
+            github_reverse_proxy: revProxy,
+            save: Boolean(saveProxy)
+          });
+          releaseInfo = resp.release || {};
+
+          if (releaseInfo.has_update) {
+            latestEl.textContent = releaseInfo.latest_tag || '-';
+            statusEl.className = 'cm-chip cm-chip-warn';
+            statusEl.textContent = t('setup.update_found', '发现新版本') + ': ' + releaseInfo.latest_tag;
+            const dlUrl = releaseInfo.proxied_url || releaseInfo.release_url || 'https://github.com/ciesoc/coding-merchant/releases';
+            const dlLink = document.createElement('a');
+            dlLink.className = 'cm-btn cm-btn-primary cm-btn-sm';
+            dlLink.href = dlUrl;
+            dlLink.target = '_blank';
+            dlLink.rel = 'noopener noreferrer';
+            dlLink.textContent = t('setup.download_update', '前往下载');
+            actionsEl.appendChild(dlLink);
+          } else if (releaseInfo.error) {
+            latestEl.textContent = '--';
+            latestEl.style.color = 'var(--cm-text-muted)';
+            statusEl.className = 'cm-chip cm-chip-err';
+            statusEl.textContent = releaseInfo.error;
+          } else if (releaseInfo.no_releases || !releaseInfo.latest_tag) {
+            latestEl.textContent = t('setup.no_remote_tag', '暂无发布');
+            latestEl.style.color = 'var(--cm-text-muted)';
+            statusEl.className = 'cm-chip cm-chip-ok';
+            statusEl.textContent = t('setup.no_releases', '仓库暂未发布正式 Release，当前开发构建已就绪');
+          } else {
+            latestEl.textContent = releaseInfo.latest_tag;
+            statusEl.className = 'cm-chip cm-chip-ok';
+            statusEl.textContent = t('setup.up_to_date', '当前已是最新版本');
+          }
+        } catch (err) {
+          releaseInfo = { error: (err && err.message) || 'Network check failed' };
+          latestEl.textContent = '--';
+          latestEl.style.color = 'var(--cm-text-muted)';
+          statusEl.className = 'cm-chip cm-chip-err';
+          statusEl.textContent = releaseInfo.error;
+        } finally {
+          if (confirmBtn) confirmBtn.disabled = false;
+        }
+        syncFooter();
+      }
+
+      // Bootstrap initial setup state
+      const status = await window.CMAPI.getSetupStatus();
+      themesList = status.themes || [];
+      setupState.language = (status.defaults && status.defaults.language) || 'zh_cn';
+      setupState.theme = (status.defaults && status.defaults.theme) || 'MaterialYou';
+      setupState.mode = (status.network && status.network.mode) || 'online';
+      setupState.proxy_type = (status.network && status.network.proxy_type) || 'none';
+      setupState.proxy_url = (status.network && status.network.proxy_url) || '';
+      setupState.github_reverse_proxy = (status.network && status.network.github_reverse_proxy) || 'https://ghfast.top/';
+      setupState.user_name = (status.defaults && status.defaults.user_name) || '';
+      setupState.has_existing_password = Boolean(status.has_password);
+
+      document.getElementById('cm-setup-cur-ver').textContent = (status.app_tag || 'v20261203 - Alpha') + ' · Build ' + ((status.app && status.app.build) || '20261203');
+      document.getElementById('cm-proxy-type').value = setupState.proxy_type;
+      document.getElementById('cm-proxy-url').value = setupState.proxy_url;
+      document.getElementById('cm-rev-proxy').value = setupState.github_reverse_proxy;
+      document.getElementById('cm-setup-username').value = setupState.user_name;
+      if (setupState.has_existing_password) {
+        document.getElementById('cm-setup-existing-pwd-note').style.display = 'inline-flex';
+      }
+
+      applyTheme(setupState.theme);
+      await loadLanguage(setupState.language);
+
+      // Render language choices
+      const langsBox = document.getElementById('cm-setup-langs');
+      (status.languages || []).forEach(function (l) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cm-setup-choice-card' + (l.code === setupState.language ? ' is-selected' : '');
+        btn.setAttribute('data-lang', l.code);
+        const title = document.createElement('strong');
+        title.style.display = 'block';
+        title.style.marginBottom = '4px';
+        title.textContent = l.name;
+        const meta = document.createElement('span');
+        meta.className = 'cm-chip';
+        meta.textContent = l.code;
+        btn.appendChild(title);
+        btn.appendChild(meta);
+        btn.addEventListener('click', async function () {
+          langsBox.querySelectorAll('.cm-setup-choice-card').forEach(function (c) { c.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          await loadLanguage(l.code);
+        });
+        langsBox.appendChild(btn);
+      });
+
+      // Render theme choices
+      const themesBox = document.getElementById('cm-setup-themes');
+      themesList.forEach(function (th) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cm-setup-choice-card' + (th.id === setupState.theme ? ' is-selected' : '');
+        btn.setAttribute('data-theme', th.id);
+        const title = document.createElement('strong');
+        title.style.display = 'block';
+        title.style.marginBottom = '4px';
+        title.textContent = th.name;
+        const desc = document.createElement('div');
+        desc.style.fontSize = '12px';
+        desc.style.color = 'var(--cm-text-secondary)';
+        desc.textContent = th.description || th.version;
+        btn.appendChild(title);
+        btn.appendChild(desc);
+        btn.addEventListener('click', function () {
+          themesBox.querySelectorAll('.cm-setup-choice-card').forEach(function (c) { c.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          applyTheme(th.id);
+        });
+        themesBox.appendChild(btn);
+      });
+
+      // Mode cards
+      const modeCards = document.querySelectorAll('#cm-setup-modes .cm-setup-choice-card');
+      modeCards.forEach(function (card) {
+        card.classList.toggle('is-selected', card.getAttribute('data-mode') === setupState.mode);
+        card.addEventListener('click', function () {
+          setupState.mode = card.getAttribute('data-mode') || 'online';
+          modeCards.forEach(function (c) { c.classList.toggle('is-selected', c === card); });
+        });
+      });
+
+      document.getElementById('cm-hello-start-btn').addEventListener('click', function () {
+        clearInterval(helloTimer);
+        goToStep(1);
+      });
+
+      document.getElementById('cm-proxy-confirm-btn').addEventListener('click', function () {
+        runVersionCheck(true);
+      });
+
+      document.getElementById('cm-setup-prev-btn').addEventListener('click', function () {
+        goToStep(step - 1);
+      });
+
+      document.getElementById('cm-setup-skip-btn').addEventListener('click', function () {
+        if (step === 4) {
+          setupState.security_password = '';
+          setupState.skip_password = true;
+          setupState.keep_existing_password = false;
+          document.getElementById('cm-setup-pwd-err').textContent = '';
+        }
+        goToStep(step + 1);
+      });
+
+      document.getElementById('cm-setup-next-btn').addEventListener('click', function () {
+        if (step === 4) {
+          const p1 = document.getElementById('cm-setup-pwd').value;
+          const p2 = document.getElementById('cm-setup-pwd-confirm').value;
+          const errEl = document.getElementById('cm-setup-pwd-err');
+          errEl.textContent = '';
+          if (p1 || p2) {
+            if (p1 !== p2) {
+              errEl.textContent = '两次输入的密码不一致 / Passwords do not match';
+              return;
+            }
+            setupState.security_password = p1;
+            setupState.skip_password = false;
+            setupState.keep_existing_password = false;
+          } else if (setupState.has_existing_password) {
+            setupState.security_password = '';
+            setupState.skip_password = false;
+            setupState.keep_existing_password = true;
+          } else {
+            setupState.security_password = '';
+            setupState.skip_password = true;
+            setupState.keep_existing_password = false;
+          }
+        }
+        goToStep(step + 1);
+      });
+
+      document.getElementById('cm-setup-finish-btn').addEventListener('click', async function () {
+        const finishBtn = document.getElementById('cm-setup-finish-btn');
+        const errEl = document.getElementById('cm-setup-finish-err');
+        errEl.textContent = '';
+        finishBtn.disabled = true;
+        try {
+          await window.CMAPI.completeSetup({
+            language: setupState.language,
+            theme: setupState.theme,
+            user_name: setupState.user_name,
+            security_password: setupState.security_password,
+            skip_password: setupState.skip_password,
+            keep_existing_password: setupState.keep_existing_password,
+            network: {
+              mode: setupState.mode,
+              proxy_type: document.getElementById('cm-proxy-type').value,
+              proxy_url: document.getElementById('cm-proxy-url').value.trim(),
+              github_reverse_proxy: document.getElementById('cm-rev-proxy').value.trim()
+            }
+          });
+          window.location.replace('/');
+        } catch (err) {
+          errEl.textContent = (err && err.message) || 'Setup completion failed';
+          finishBtn.disabled = false;
+        }
+      });
+
+      goToStep(0);
+    })();
+  </script>
+</body>
+</html>

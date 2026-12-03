@@ -1,0 +1,51 @@
+{
+  "title": "Merge Sort (归并排序)",
+  "title_i18n": {
+    "zh_cn": "归并排序 (Merge Sort)",
+    "zh_tw": "合併排序 (Merge Sort)",
+    "en_us": "Merge Sort"
+  },
+  "description": "Stable divide-and-conquer algorithm splitting the array recursively and merging sorted halves.",
+  "difficulty": "Intermediate",
+  "entry": "main.c",
+  "user_entry": "user.c",
+  "language": "C",
+  "default_input": [
+    38,
+    27,
+    43,
+    3,
+    9,
+    82,
+    10
+  ],
+  "line_map": {
+    "compare": [
+      10
+    ],
+    "set": [
+      10,
+      11,
+      13,
+      14
+    ],
+    "init": [
+      17,
+      18
+    ],
+    "mark": [
+      19
+    ],
+    "sorted": [
+      22
+    ],
+    "done": [
+      23
+    ]
+  },
+  "tags": [
+    "sorting",
+    "divide-and-conquer",
+    "stable"
+  ]
+}

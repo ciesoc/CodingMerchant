@@ -1,0 +1,43 @@
+{
+  "title": "Climbing Stairs DP (爬楼梯动态规划)",
+  "title_i18n": {
+    "zh_cn": "爬楼梯动态规划 (Climbing Stairs)",
+    "zh_tw": "爬樓梯動態規劃 (Climbing Stairs)",
+    "en_us": "Climbing Stairs DP"
+  },
+  "description": "Compute distinct ways to reach step i using the Fibonacci transition dp[i] = dp[i-1] + dp[i-2].",
+  "difficulty": "Beginner",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "line_map": {
+    "init": [
+      3,
+      4
+    ],
+    "compare": [
+      6
+    ],
+    "set": [
+      7
+    ],
+    "done": [
+      9
+    ]
+  },
+  "tags": [
+    "dp",
+    "fibonacci",
+    "O(n)"
+  ]
+}

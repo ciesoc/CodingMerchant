@@ -1,0 +1,46 @@
+{
+  "title": "Best Time to Buy & Sell Stock (股票买卖最佳时机)",
+  "title_i18n": {
+    "zh_cn": "买卖股票的最佳时机 (Greedy Stock)",
+    "zh_tw": "買賣股票的最佳時機 (Greedy Stock)",
+    "en_us": "Best Time to Buy and Sell Stock"
+  },
+  "description": "Track the historical minimum buying price greedily to maximize single-transaction profit in O(n).",
+  "difficulty": "Beginner",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    7,
+    1,
+    5,
+    3,
+    6,
+    4,
+    9,
+    2
+  ],
+  "line_map": {
+    "init": [
+      4,
+      5
+    ],
+    "compare": [
+      7
+    ],
+    "mark": [
+      9
+    ],
+    "sorted": [
+      11
+    ],
+    "done": [
+      14
+    ]
+  },
+  "tags": [
+    "greedy",
+    "one-pass",
+    "O(n)"
+  ]
+}

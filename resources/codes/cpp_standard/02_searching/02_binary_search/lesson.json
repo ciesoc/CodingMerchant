@@ -1,0 +1,49 @@
+{
+  "title": "Binary Search (二分查找)",
+  "title_i18n": {
+    "zh_cn": "二分查找 (Binary Search)",
+    "zh_tw": "二分查找 (Binary Search)",
+    "en_us": "Binary Search"
+  },
+  "description": "Halve the sorted search interval on each comparison in O(log n) time.",
+  "difficulty": "Beginner",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    3,
+    9,
+    14,
+    21,
+    28,
+    35,
+    44,
+    57
+  ],
+  "line_map": {
+    "init": [
+      3,
+      4
+    ],
+    "compare": [
+      6,
+      7
+    ],
+    "sorted": [
+      8
+    ],
+    "done": [
+      8,
+      15
+    ],
+    "mark": [
+      10,
+      12
+    ]
+  },
+  "tags": [
+    "searching",
+    "binary-search",
+    "O(log n)"
+  ]
+}

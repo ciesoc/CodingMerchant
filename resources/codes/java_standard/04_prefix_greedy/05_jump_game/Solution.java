@@ -1,0 +1,10 @@
+public class Solution {
+    public static boolean canJump(int[] nums) {
+        int farthest = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (i > farthest) return false;
+            if (i + nums[i] > farthest) farthest = i + nums[i];
+        }
+        return true;
+    }
+}

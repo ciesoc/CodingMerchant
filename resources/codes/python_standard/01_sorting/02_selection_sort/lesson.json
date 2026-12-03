@@ -1,0 +1,48 @@
+{
+  "title": "Selection Sort (选择排序)",
+  "title_i18n": {
+    "zh_cn": "选择排序 (Selection Sort)",
+    "zh_tw": "選擇排序 (Selection Sort)",
+    "en_us": "Selection Sort"
+  },
+  "description": "Repeatedly select the minimum element from the unsorted suffix and place it at the front.",
+  "difficulty": "Beginner",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    29,
+    10,
+    14,
+    37,
+    13,
+    55,
+    8
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "sorted": [
+      3
+    ],
+    "compare": [
+      6
+    ],
+    "mark": [
+      7
+    ],
+    "swap": [
+      9
+    ],
+    "done": [
+      10
+    ]
+  },
+  "tags": [
+    "sorting",
+    "O(n^2)",
+    "in-place"
+  ]
+}

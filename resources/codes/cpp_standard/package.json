@@ -1,9 +1,9 @@
 {
   "name": "C++ Standard Algorithms",
   "language": "C++",
-  "version": "v1.0",
+  "version": "v2.0",
   "author": "Ciesoc",
-  "description": "Classic sorting and algorithmic thinking lessons instrumented with cm_tracer.h.",
+  "description": "32 essential algorithms in C++17 with user-level implementations and cm_tracer.h step tracing.",
   "icon": "C++",
   "color": "#1a73e8"
 }

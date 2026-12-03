@@ -1,0 +1,45 @@
+{
+  "title": "Upper Bound (上界二分搜索)",
+  "title_i18n": {
+    "zh_cn": "上界二分搜索 (Upper Bound)",
+    "zh_tw": "上界二分搜尋 (Upper Bound)",
+    "en_us": "Upper Bound Binary Search"
+  },
+  "description": "Find the first index i strictly greater than target (arr[i] > target) in O(log n).",
+  "difficulty": "Intermediate",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    2,
+    5,
+    5,
+    5,
+    8,
+    12,
+    16,
+    23
+  ],
+  "line_map": {
+    "init": [
+      3,
+      4
+    ],
+    "compare": [
+      6,
+      7
+    ],
+    "mark": [
+      8,
+      10
+    ],
+    "done": [
+      13
+    ]
+  },
+  "tags": [
+    "binary-search",
+    "boundary",
+    "O(log n)"
+  ]
+}

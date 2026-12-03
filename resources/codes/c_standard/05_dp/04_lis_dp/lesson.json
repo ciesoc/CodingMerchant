@@ -1,0 +1,43 @@
+{
+  "title": "Longest Increasing Subsequence (最长递增子序列)",
+  "title_i18n": {
+    "zh_cn": "最长递增子序列 (LIS DP)",
+    "zh_tw": "最長遞增子序列 (LIS DP)",
+    "en_us": "Longest Increasing Subsequence (LIS DP)"
+  },
+  "description": "Compute LIS length ending at each index i via O(n^2) DP over all j < i with nums[j] < nums[i].",
+  "difficulty": "Intermediate",
+  "entry": "main.c",
+  "user_entry": "user.c",
+  "language": "C",
+  "default_input": [
+    10,
+    9,
+    2,
+    5,
+    3,
+    7,
+    101,
+    18
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "compare": [
+      6
+    ],
+    "set": [
+      7
+    ],
+    "done": [
+      12
+    ]
+  },
+  "tags": [
+    "dp",
+    "subsequence",
+    "O(n^2)"
+  ]
+}

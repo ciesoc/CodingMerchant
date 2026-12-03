@@ -1,0 +1,47 @@
+{
+  "title": "Bubble Sort (冒泡排序)",
+  "title_i18n": {
+    "zh_cn": "冒泡排序 (Bubble Sort)",
+    "zh_tw": "氣泡排序 (Bubble Sort)",
+    "en_us": "Bubble Sort"
+  },
+  "description": "Repeatedly step through the array, compare adjacent elements, and swap them if out of order.",
+  "difficulty": "Beginner",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    64,
+    34,
+    25,
+    12,
+    22,
+    11,
+    90
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "sorted": [
+      3,
+      9
+    ],
+    "compare": [
+      6
+    ],
+    "swap": [
+      7,
+      8
+    ],
+    "done": [
+      11
+    ]
+  },
+  "tags": [
+    "sorting",
+    "O(n^2)",
+    "in-place"
+  ]
+}

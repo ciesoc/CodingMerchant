@@ -4,7 +4,7 @@ set -euo pipefail
 APP_NAME="coding-merchant"
 CLI_NAME="cm-cli"
 BUILD_ID="20261203"
-CHANNEL="Canary"
+CHANNEL="Alpha"
 OUT_DIR="dist"
 
 PLATFORMS=(

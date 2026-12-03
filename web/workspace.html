@@ -3,32 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workspace · Coding Merchant</title>
+  <title>Workbench · Coding Merchant</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <link rel="stylesheet" href="/css/base.css">
 </head>
 <body>
   <header class="cm-appbar">
     <div class="cm-appbar-left">
       <a class="cm-logo" href="/">
-        <span class="cm-logo-mark">CM</span>
+        <img class="cm-logo-img" src="/assets/logo.jpg" alt="Coding Merchant">
         <span data-i18n="app.title">Coding Merchant</span>
       </a>
       <nav class="cm-nav">
-        <a class="cm-nav-link" href="/" data-i18n="nav.home">首页</a>
-        <a class="cm-nav-link active" href="/workspace" data-i18n="nav.workspace">工作台</a>
+        <a class="cm-nav-link" href="/" data-i18n="nav.home">云端概览</a>
+        <a class="cm-nav-link active" href="/workspace" data-i18n="nav.workspace">算法工作台</a>
         <a class="cm-nav-link" href="/docs" data-i18n="nav.docs">开发文档</a>
       </nav>
     </div>
+
+    <div class="cm-omnibox-wrap">
+      <div class="cm-omnibox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--cm-text-muted);flex-shrink:0;"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input id="cm-omnibox-input" type="text" data-i18n-placeholder="gcp.search_placeholder" placeholder="Search algorithms, packages, API docs ( / )" autocomplete="off">
+        <span class="cm-omnibox-kbd">/</span>
+      </div>
+      <div id="cm-omnibox-dropdown" class="cm-omnibox-dropdown"></div>
+    </div>
+
     <div class="cm-appbar-right">
       <div id="cm-extension-appbar-slot" class="cm-ext-slot"></div>
-      <label class="cm-select-group">
-        <span data-i18n="nav.theme">主题</span>
-        <select id="cm-theme-select" class="cm-select"></select>
-      </label>
-      <label class="cm-select-group">
-        <span data-i18n="nav.language">语言</span>
-        <select id="cm-lang-select" class="cm-select"></select>
-      </label>
+      <a class="cm-icon-btn" href="/settings" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      </a>
     </div>
   </header>
 
@@ -44,23 +50,35 @@
       <div class="cm-pane">
         <div class="cm-pane-header">
           <div class="cm-pane-title">
-            <span id="cm-lesson-title" data-i18n="ws.editor">代码编辑器</span>
-            <span id="cm-lesson-lang-chip" class="cm-chip">C++</span>
+            <span id="cm-lesson-title" class="cm-lesson-heading" data-i18n="ws.editor">代码编辑器</span>
+            <span id="cm-lesson-lang-chip" class="cm-chip" style="flex-shrink:0;">C++</span>
           </div>
-          <div style="display:flex;gap:6px;">
+          <div class="cm-pane-actions">
             <button id="cm-save-draft-btn" class="cm-btn cm-btn-sm" data-i18n="ws.save_draft">保存草稿</button>
             <button id="cm-reset-code-btn" class="cm-btn cm-btn-sm" data-i18n="ws.reset_code">重置代码</button>
           </div>
         </div>
 
+        <div id="cm-editor-subbar" class="cm-editor-subbar" style="display:none;">
+          <span id="cm-exec-line-badge" class="cm-exec-pill" style="display:none;"></span>
+          <div id="cm-code-mode-switch" class="cm-segmented" style="display:none;margin-left:auto;">
+            <button type="button" class="cm-seg-btn active" data-mode="user" data-i18n="ws.user_code">用户代码</button>
+            <button type="button" class="cm-seg-btn" data-mode="underlying" data-i18n="ws.underlying_code">底层代码</button>
+          </div>
+        </div>
+
         <div class="cm-toolbar">
-          <label style="font-size:12px;color:var(--cm-text-secondary);" data-i18n="ws.input_label">测试数组</label>
+          <label id="cm-input-label" style="font-size:12px;color:var(--cm-text-secondary);" data-i18n="ws.input_label">测试数组</label>
           <input id="cm-input-array" class="cm-input" style="flex:1;min-width:140px;font-family:var(--cm-font-mono);" value="64, 34, 25, 12, 22, 11, 90">
           <button id="cm-run-btn" class="cm-btn cm-btn-primary" data-i18n="ws.run">运行并演示</button>
         </div>
 
         <div class="cm-editor-wrap">
-          <textarea id="cm-code-editor" class="cm-code-textarea" spellcheck="false"></textarea>
+          <div id="cm-code-gutter" class="cm-code-gutter" aria-hidden="true"></div>
+          <div class="cm-code-stage">
+            <div id="cm-code-backdrop" class="cm-code-backdrop" aria-hidden="true"><div id="cm-code-lines" class="cm-code-lines"></div></div>
+            <textarea id="cm-code-editor" class="cm-code-textarea" spellcheck="false" wrap="off"></textarea>
+          </div>
         </div>
       </div>
 
@@ -75,7 +93,7 @@
           <div id="cm-alert-box" style="display:none;"></div>
 
           <div class="cm-stage-canvas">
-            <div class="cm-legend">
+            <div id="cm-stage-legend" class="cm-legend">
               <span class="cm-legend-item"><span class="cm-dot" style="background:var(--cm-bar-default);"></span><span data-i18n="ws.legend_default">未排序</span></span>
               <span class="cm-legend-item"><span class="cm-dot" style="background:var(--cm-bar-compare);"></span><span data-i18n="ws.legend_compare">比较中</span></span>
               <span class="cm-legend-item"><span class="cm-dot" style="background:var(--cm-bar-swap);"></span><span data-i18n="ws.legend_swap">交换/写入</span></span>
@@ -118,26 +136,28 @@
     </section>
   </div>
 
+  <script src="/vendor/cm-highlight.js"></script>
   <script src="/js/api.js"></script>
   <script src="/js/app.js"></script>
   <script src="/js/visualizer.js"></script>
   <script>
     (async function () {
-      await window.CodingMerchant.ready;
+      const ctx = await window.CodingMerchant.ready;
       const t = window.CodingMerchant.t;
-
-      const viz = new window.CMVisualizer({
-        barsEl: document.getElementById('cm-bars'),
-        stepCounterEl: document.getElementById('cm-step-counter'),
-        varsEl: document.getElementById('cm-vars-display'),
-        logEl: document.getElementById('cm-log-box'),
-        scrubberEl: document.getElementById('cm-scrubber'),
-        playBtnEl: document.getElementById('cm-play-btn')
-      });
+      const defs = (ctx && ctx.info && ctx.info.defaults) || {};
+      const devFeats = defs.developer_features || {};
+      const devMode = Boolean(defs.developer_mode && devFeats.underlying_code !== false);
 
       const pkgSelect = document.getElementById('cm-pkg-select');
       const treeEl = document.getElementById('cm-curriculum-tree');
       const editorEl = document.getElementById('cm-code-editor');
+      const gutterEl = document.getElementById('cm-code-gutter');
+      const backdropEl = document.getElementById('cm-code-backdrop');
+      const codeLinesEl = document.getElementById('cm-code-lines');
+      const execBadgeEl = document.getElementById('cm-exec-line-badge');
+      const editorSubbarEl = document.getElementById('cm-editor-subbar');
+      const modeSwitchEl = document.getElementById('cm-code-mode-switch');
+      const modeButtons = modeSwitchEl ? modeSwitchEl.querySelectorAll('.cm-seg-btn') : [];
       const inputEl = document.getElementById('cm-input-array');
       const alertEl = document.getElementById('cm-alert-box');
       const engineBadge = document.getElementById('cm-engine-badge');
@@ -145,8 +165,201 @@
 
       let packages = [];
       let activeLesson = null;
-      let originalCode = '';
+      let currentCodeMode = 'user'; // 'user' | 'underlying'
+      let lastRunCodeMode = 'user';
+      let lastSnap = null;
+      let originals = { user: '', underlying: '' };
+      let buffers = { user: '', underlying: '' };
+      let activeExecLines = [];
+      let activeExecType = '';
       let completedSet = new Set();
+
+      function syncEditorSubbar() {
+        if (!editorSubbarEl) return;
+        const hasSwitch = modeSwitchEl && modeSwitchEl.style.display !== 'none';
+        const hasBadge = execBadgeEl && execBadgeEl.style.display !== 'none';
+        editorSubbarEl.style.display = (hasSwitch || hasBadge) ? 'flex' : 'none';
+      }
+
+      function stateClassForType(typ) {
+        if (!typ) return '';
+        if (typ === 'swap' || typ === 'set') return 'state-' + typ;
+        if (typ === 'mark' || typ === 'pivot') return 'state-mark';
+        if (typ === 'compare') return 'state-compare';
+        if (typ === 'sorted' || typ === 'done') return 'state-' + typ;
+        return 'state-init';
+      }
+
+      function syncEditorScroll() {
+        backdropEl.scrollTop = editorEl.scrollTop;
+        backdropEl.scrollLeft = editorEl.scrollLeft;
+        gutterEl.scrollTop = editorEl.scrollTop;
+      }
+
+      function renderCodeSurface() {
+        const raw = String(editorEl.value || '').replace(/\r\n/g, '\n');
+        const rawLines = raw.split('\n');
+        const lang = (activeLesson && activeLesson.language) || 'C++';
+        const execSet = new Set(activeExecLines);
+        const stCls = stateClassForType(activeExecType);
+
+        let gutterHTML = '';
+        let linesHTML = '';
+        for (let i = 0; i < rawLines.length; i++) {
+          const lineNo = i + 1;
+          const isExec = execSet.has(lineNo);
+          const execCls = isExec ? (' is-exec ' + stCls) : '';
+          const highlighted = window.CMHighlight
+            ? window.CMHighlight.highlight(rawLines[i], lang)
+            : rawLines[i].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          gutterHTML += '<div class="cm-gutter-line' + execCls + '">' + lineNo + '</div>';
+          linesHTML += '<div class="cm-code-line' + execCls + '">' + (highlighted || ' ') + '</div>';
+        }
+        gutterEl.innerHTML = gutterHTML;
+        codeLinesEl.innerHTML = linesHTML;
+        syncEditorScroll();
+      }
+
+      function findUnderlyingFallbackLines(code, typ) {
+        if (!typ) return [];
+        const lines = String(code || '').replace(/\r\n/g, '\n').split('\n');
+        const upper = typ.toUpperCase();
+        const macro = 'CM_' + upper;
+        const goCall = 'cmtracer.' + typ.charAt(0).toUpperCase() + typ.slice(1);
+        const hits = [];
+        for (let i = 0; i < lines.length; i++) {
+          const trim = lines[i].trim().toLowerCase();
+          if (trim.indexOf('import ') === 0 || trim.indexOf('from ') === 0 || trim.indexOf('//') === 0 || trim.indexOf('#') === 0) {
+            continue;
+          }
+          if (lines[i].indexOf(macro) !== -1 || lines[i].indexOf(goCall) !== -1) {
+            hits.push(i + 1);
+          }
+        }
+        return hits.length > 0 ? [hits[0]] : [];
+      }
+
+      function resolveStepLines(snap) {
+        if (!snap) return [];
+        if (currentCodeMode === lastRunCodeMode) {
+          if (Array.isArray(snap.lines) && snap.lines.length > 0) {
+            return snap.lines;
+          }
+          if (typeof snap.line === 'number' && snap.line > 0) {
+            return [snap.line];
+          }
+        }
+        if (currentCodeMode === 'user' && activeLesson && activeLesson.line_map && Array.isArray(activeLesson.line_map[snap.type])) {
+          return activeLesson.line_map[snap.type];
+        }
+        if (currentCodeMode === 'underlying') {
+          return findUnderlyingFallbackLines(editorEl.value, snap.type);
+        }
+        return [];
+      }
+
+      function scrollLineIntoView(lineNo) {
+        if (!lineNo || lineNo < 1) return;
+        const lineHeight = 22;
+        const padTop = 14;
+        const targetTop = padTop + (lineNo - 1) * lineHeight;
+        const viewTop = editorEl.scrollTop;
+        const viewBottom = viewTop + editorEl.clientHeight;
+        if (targetTop < viewTop + 16 || targetTop + lineHeight > viewBottom - 16) {
+          editorEl.scrollTop = Math.max(0, targetTop - Math.floor(editorEl.clientHeight / 2) + lineHeight);
+          syncEditorScroll();
+        }
+      }
+
+      function applyStepHighlight(snap) {
+        lastSnap = snap || null;
+        if (!snap) {
+          activeExecLines = [];
+          activeExecType = '';
+          execBadgeEl.style.display = 'none';
+          syncEditorSubbar();
+          renderCodeSurface();
+          return;
+        }
+        activeExecType = snap.type || 'init';
+        activeExecLines = resolveStepLines(snap);
+        renderCodeSurface();
+
+        if (activeExecLines.length > 0) {
+          scrollLineIntoView(activeExecLines[0]);
+          const lineLabel = activeExecLines.length === 1
+            ? (t('ws.line_unit', 'L') === '行' ? ('第 ' + activeExecLines[0] + ' 行') : ('L' + activeExecLines[0]))
+            : (t('ws.line_unit', 'L') === '行' ? ('第 ' + activeExecLines.join(', ') + ' 行') : ('L' + activeExecLines.join(', ')));
+          execBadgeEl.textContent = t('ws.executing_line', 'Executing') + ' · ' + lineLabel + ' (' + activeExecType + ')';
+          execBadgeEl.className = 'cm-exec-pill ' + stateClassForType(activeExecType);
+          execBadgeEl.style.display = 'inline-flex';
+        } else {
+          execBadgeEl.style.display = 'none';
+        }
+        syncEditorSubbar();
+      }
+
+      const viz = new window.CMVisualizer({
+        barsEl: document.getElementById('cm-bars'),
+        legendEl: document.getElementById('cm-stage-legend'),
+        stepCounterEl: document.getElementById('cm-step-counter'),
+        varsEl: document.getElementById('cm-vars-display'),
+        logEl: document.getElementById('cm-log-box'),
+        scrubberEl: document.getElementById('cm-scrubber'),
+        playBtnEl: document.getElementById('cm-play-btn'),
+        onStepChange: function (snap) {
+          applyStepHighlight(snap);
+        }
+      });
+
+      editorEl.addEventListener('scroll', syncEditorScroll);
+      editorEl.addEventListener('input', function () {
+        buffers[currentCodeMode] = editorEl.value;
+        if (lastSnap) {
+          lastSnap = null;
+          activeExecLines = [];
+          activeExecType = '';
+          execBadgeEl.style.display = 'none';
+          syncEditorSubbar();
+        }
+        renderCodeSurface();
+      });
+      editorEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = editorEl.selectionStart;
+          const end = editorEl.selectionEnd;
+          editorEl.value = editorEl.value.substring(0, start) + '    ' + editorEl.value.substring(end);
+          editorEl.selectionStart = editorEl.selectionEnd = start + 4;
+          buffers[currentCodeMode] = editorEl.value;
+          renderCodeSurface();
+        }
+      });
+
+      function updateModeSwitchUI() {
+        if (!modeSwitchEl) return;
+        const canSwitch = devMode && Boolean(originals.underlying);
+        modeSwitchEl.style.display = canSwitch ? 'inline-flex' : 'none';
+        modeButtons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mode') === currentCodeMode);
+        });
+        syncEditorSubbar();
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const nextMode = btn.getAttribute('data-mode');
+          if (!nextMode || nextMode === currentCodeMode) return;
+          if (nextMode === 'underlying' && !devMode) return;
+          buffers[currentCodeMode] = editorEl.value;
+          currentCodeMode = nextMode;
+          editorEl.value = buffers[currentCodeMode] || '';
+          editorEl.scrollTop = 0;
+          editorEl.scrollLeft = 0;
+          updateModeSwitchUI();
+          applyStepHighlight(lastSnap);
+        });
+      });
 
       function parseArrayInput() {
         return inputEl.value
@@ -203,14 +416,46 @@
         });
       }
 
+      function detectLessonVisualMode(lesson) {
+        const id = String((lesson && lesson.id) || '').toLowerCase();
+        const tags = Array.isArray(lesson && lesson.tags) ? lesson.tags : [];
+        if (id.indexOf('fibonacci') !== -1 || tags.indexOf('binary-tree') !== -1) return 'tree';
+        if (id.indexOf('heap') !== -1) return 'heap';
+        if (id.indexOf('stock') !== -1) return 'line_chart';
+        if (id.indexOf('jump_game') !== -1) return 'jump_track';
+        if (id.indexOf('climbing_stairs') !== -1) return 'dp_stairs';
+        if (id.indexOf('house_robber') !== -1 || id.indexOf('lis_dp') !== -1) return 'dp_cards';
+        if (id.indexOf('coin_change') !== -1) return 'dp_coins';
+        if (id.indexOf('next_greater') !== -1) return 'stack';
+        if (id.indexOf('sieve') !== -1) return 'sieve_grid';
+        if (id.indexOf('gcd') !== -1) return 'gcd_flow';
+        if (id.indexOf('kadane') !== -1 || id.indexOf('difference_array') !== -1) return 'signed_bars';
+        return 'bars';
+      }
+
       async function openLesson(pkgID, unitID, lessonID) {
         showAlert('', '');
         const resp = await window.CMAPI.getLesson(pkgID, unitID, lessonID);
         const lesson = resp.lesson;
         activeLesson = lesson;
-        originalCode = lesson.code || '';
 
-        editorEl.value = resp.has_draft ? resp.draft : originalCode;
+        originals = {
+          user: lesson.user_code || lesson.code || '',
+          underlying: devMode ? (lesson.code || '') : ''
+        };
+        buffers = {
+          user: resp.has_draft ? resp.draft : originals.user,
+          underlying: devMode ? (resp.has_underlying_draft ? resp.underlying_draft : originals.underlying) : ''
+        };
+        if (!devMode || !originals.underlying) {
+          currentCodeMode = 'user';
+        }
+
+        editorEl.value = buffers[currentCodeMode] || '';
+        editorEl.scrollTop = 0;
+        editorEl.scrollLeft = 0;
+        updateModeSwitchUI();
+
         const langCode = window.CodingMerchant.getLanguageCode();
         document.getElementById('cm-lesson-title').textContent = (lesson.title_i18n && lesson.title_i18n[langCode]) || lesson.title;
         document.getElementById('cm-lesson-lang-chip').textContent = lesson.language || 'C++';
@@ -218,7 +463,25 @@
         if (Array.isArray(lesson.default_input) && lesson.default_input.length > 0) {
           inputEl.value = lesson.default_input.join(', ');
         }
+
+        const vMode = detectLessonVisualMode(lesson);
+        const inputLabelEl = document.getElementById('cm-input-label');
+        if (inputLabelEl) {
+          if (vMode === 'tree') {
+            inputLabelEl.textContent = t('ws.tree_input_label', '递归深度 n (0~6)');
+          } else if (vMode === 'dp_coins') {
+            inputLabelEl.textContent = t('ws.coins_input_label', '硬币面额');
+          } else {
+            inputLabelEl.textContent = t('ws.input_label', '测试数组');
+          }
+        }
+        viz.setVisualMode(vMode);
+
+        lastSnap = null;
+        activeExecLines = [];
+        activeExecType = '';
         viz.load([], parseArrayInput());
+        renderCodeSurface();
         document.getElementById('cm-log-box').textContent = t('ws.ready_hint', 'Ready');
         engineBadge.textContent = 'Ready';
 
@@ -232,6 +495,7 @@
         showAlert('', '');
         runBtn.disabled = true;
         runBtn.textContent = t('ws.running', 'Running...');
+        lastRunCodeMode = currentCodeMode;
 
         try {
           const result = await window.CMAPI.execute({
@@ -240,6 +504,7 @@
             lesson_id: activeLesson.id,
             language: activeLesson.language,
             code: editorEl.value,
+            code_mode: currentCodeMode,
             input_array: parseArrayInput()
           });
 
@@ -248,6 +513,7 @@
             showAlert('warn', result.warning);
           }
           if (result.status !== 'ok') {
+            applyStepHighlight(null);
             showAlert('error', '[' + result.status + '] ' + (result.stderr || 'Execution failed'));
             document.getElementById('cm-log-box').textContent = (result.stderr || '') + '\n' + (result.stdout || '');
           } else {
@@ -268,7 +534,6 @@
         }
       }
 
-      // Wire controls
       runBtn.addEventListener('click', runCode);
       document.getElementById('cm-play-btn').addEventListener('click', function () { viz.togglePlay(); });
       document.getElementById('cm-next-btn').addEventListener('click', function () { viz.next(); });
@@ -279,17 +544,19 @@
 
       document.getElementById('cm-save-draft-btn').addEventListener('click', async function () {
         if (!activeLesson) return;
-        await window.CMAPI.saveDraft(activeLesson.package_id, activeLesson.unit_id, activeLesson.id, editorEl.value);
+        buffers[currentCodeMode] = editorEl.value;
+        await window.CMAPI.saveDraft(activeLesson.package_id, activeLesson.unit_id, activeLesson.id, editorEl.value, currentCodeMode);
         engineBadge.textContent = t('ws.draft_saved', 'Draft saved');
       });
 
       document.getElementById('cm-reset-code-btn').addEventListener('click', async function () {
         if (!activeLesson) return;
-        editorEl.value = originalCode;
-        await window.CMAPI.deleteDraft(activeLesson.package_id, activeLesson.unit_id, activeLesson.id);
+        buffers[currentCodeMode] = originals[currentCodeMode] || '';
+        editorEl.value = buffers[currentCodeMode];
+        applyStepHighlight(null);
+        await window.CMAPI.deleteDraft(activeLesson.package_id, activeLesson.unit_id, activeLesson.id, currentCodeMode);
       });
 
-      // Load initial package & lesson from URL query
       await refreshProgress();
       const pkgResp = await window.CMAPI.getPackages();
       packages = pkgResp.packages || [];

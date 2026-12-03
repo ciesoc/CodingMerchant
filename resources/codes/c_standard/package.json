@@ -1,0 +1,9 @@
+{
+  "name": "C Standard Algorithms",
+  "language": "C",
+  "version": "v2.0",
+  "author": "Ciesoc",
+  "description": "32 essential algorithms in ANSI C11 aligned with the C++ curriculum.",
+  "icon": "C",
+  "color": "#0b57d0"
+}

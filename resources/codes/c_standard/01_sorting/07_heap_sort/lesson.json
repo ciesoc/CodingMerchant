@@ -1,0 +1,47 @@
+{
+  "title": "Heap Sort (堆排序)",
+  "title_i18n": {
+    "zh_cn": "堆排序 (Heap Sort)",
+    "zh_tw": "堆積排序 (Heap Sort)",
+    "en_us": "Heap Sort"
+  },
+  "description": "Build a binary max-heap and repeatedly extract the largest element to the end of the array.",
+  "difficulty": "Intermediate",
+  "entry": "main.c",
+  "user_entry": "user.c",
+  "language": "C",
+  "default_input": [
+    19,
+    7,
+    15,
+    3,
+    25,
+    11,
+    2
+  ],
+  "line_map": {
+    "compare": [
+      3,
+      4
+    ],
+    "swap": [
+      6,
+      14
+    ],
+    "init": [
+      11,
+      12
+    ],
+    "sorted": [
+      13
+    ],
+    "done": [
+      17
+    ]
+  },
+  "tags": [
+    "sorting",
+    "heap",
+    "O(n log n)"
+  ]
+}

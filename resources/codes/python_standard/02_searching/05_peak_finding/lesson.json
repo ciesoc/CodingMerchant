@@ -1,0 +1,44 @@
+{
+  "title": "Find Peak Element (二分查找峰值)",
+  "title_i18n": {
+    "zh_cn": "二分查找峰值 (Find Peak Element)",
+    "zh_tw": "二分搜尋峰值 (Find Peak Element)",
+    "en_us": "Find Peak Element"
+  },
+  "description": "Use binary search on the local slope arr[mid] vs arr[mid+1] to locate a peak element in O(log n).",
+  "difficulty": "Intermediate",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    5,
+    14,
+    29,
+    48,
+    37,
+    21,
+    16,
+    8
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "compare": [
+      5
+    ],
+    "mark": [
+      6,
+      8
+    ],
+    "done": [
+      9
+    ]
+  },
+  "tags": [
+    "binary-search",
+    "divide-and-conquer",
+    "O(log n)"
+  ]
+}

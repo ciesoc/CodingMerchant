@@ -1,0 +1,48 @@
+{
+  "title": "Cocktail Shaker Sort (鸡尾酒双向冒泡)",
+  "title_i18n": {
+    "zh_cn": "鸡尾酒排序 (Cocktail Shaker Sort)",
+    "zh_tw": "雞尾酒排序 (Cocktail Shaker Sort)",
+    "en_us": "Cocktail Shaker Sort"
+  },
+  "description": "Bidirectional bubble sort sweeping forward then backward to eliminate turtles quickly.",
+  "difficulty": "Beginner",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    5,
+    1,
+    4,
+    2,
+    8,
+    0,
+    2
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "compare": [
+      7,
+      14
+    ],
+    "swap": [
+      8,
+      15
+    ],
+    "sorted": [
+      10,
+      17
+    ],
+    "done": [
+      18
+    ]
+  },
+  "tags": [
+    "sorting",
+    "bidirectional",
+    "in-place"
+  ]
+}

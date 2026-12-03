@@ -1,0 +1,45 @@
+{
+  "title": "Remove Duplicates In-Place (快慢指针去重)",
+  "title_i18n": {
+    "zh_cn": "有序数组快慢指针去重 (Remove Duplicates)",
+    "zh_tw": "有序陣列快慢指標去重 (Remove Duplicates)",
+    "en_us": "Remove Duplicates from Sorted Array"
+  },
+  "description": "Compact unique elements to the front of a sorted array using slow and fast pointers in O(n) time.",
+  "difficulty": "Beginner",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    5,
+    7,
+    7,
+    9
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "compare": [
+      5
+    ],
+    "set": [
+      6,
+      7
+    ],
+    "done": [
+      8
+    ]
+  },
+  "tags": [
+    "two-pointers",
+    "fast-slow",
+    "in-place"
+  ]
+}

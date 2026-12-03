@@ -1,0 +1,43 @@
+{
+  "title": "Euclidean GCD Reduction (欧几里得最大公约数)",
+  "title_i18n": {
+    "zh_cn": "欧几里得最大公约数归约 (Euclidean GCD)",
+    "zh_tw": "歐幾里得最大公約數歸約 (Euclidean GCD)",
+    "en_us": "Euclidean GCD Array Reduction"
+  },
+  "description": "Fold the Greatest Common Divisor across all array elements using Euclid's remainder step a % b.",
+  "difficulty": "Beginner",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    48,
+    36,
+    60,
+    24,
+    84,
+    18
+  ],
+  "line_map": {
+    "compare": [
+      1,
+      3,
+      9
+    ],
+    "init": [
+      6,
+      7
+    ],
+    "set": [
+      10
+    ],
+    "done": [
+      11
+    ]
+  },
+  "tags": [
+    "math",
+    "gcd",
+    "euclidean"
+  ]
+}

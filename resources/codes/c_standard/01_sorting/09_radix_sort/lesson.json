@@ -1,0 +1,46 @@
+{
+  "title": "Radix Sort (基数排序)",
+  "title_i18n": {
+    "zh_cn": "基数排序 (Radix Sort)",
+    "zh_tw": "基數排序 (Radix Sort)",
+    "en_us": "Radix Sort"
+  },
+  "description": "Sort integers digit by digit from least significant digit (LSD) to most significant digit.",
+  "difficulty": "Intermediate",
+  "entry": "main.c",
+  "user_entry": "user.c",
+  "language": "C",
+  "default_input": [
+    170,
+    45,
+    75,
+    90,
+    802,
+    24,
+    2,
+    66
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "mark": [
+      4
+    ],
+    "compare": [
+      6
+    ],
+    "set": [
+      9
+    ],
+    "done": [
+      11
+    ]
+  },
+  "tags": [
+    "sorting",
+    "radix",
+    "buckets"
+  ]
+}

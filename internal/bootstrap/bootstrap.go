@@ -39,6 +39,7 @@ func Ensure(rootDir string) (*Report, *config.Manager, *database.DB, error) {
 		filepath.Join(rootDir, "resources", "documents", "extension_api"),
 		filepath.Join(rootDir, "web", "css"),
 		filepath.Join(rootDir, "web", "js"),
+		filepath.Join(rootDir, "web", "assets"),
 	}
 
 	for _, d := range dirs {

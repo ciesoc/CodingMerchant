@@ -1,0 +1,43 @@
+{
+  "title": "Jump Game (贪心跳跃游戏)",
+  "title_i18n": {
+    "zh_cn": "跳跃游戏贪心可达性 (Jump Game)",
+    "zh_tw": "跳躍遊戲貪心可達性 (Jump Game)",
+    "en_us": "Jump Game (Greedy Reachability)"
+  },
+  "description": "Maintain the farthest reachable index greedily as you scan left to right in O(n) time.",
+  "difficulty": "Intermediate",
+  "entry": "Main.java",
+  "user_entry": "Solution.java",
+  "language": "Java",
+  "default_input": [
+    2,
+    3,
+    1,
+    1,
+    4,
+    2,
+    1
+  ],
+  "line_map": {
+    "init": [
+      1,
+      3
+    ],
+    "compare": [
+      5
+    ],
+    "mark": [
+      5,
+      6
+    ],
+    "done": [
+      8
+    ]
+  },
+  "tags": [
+    "greedy",
+    "array",
+    "O(n)"
+  ]
+}

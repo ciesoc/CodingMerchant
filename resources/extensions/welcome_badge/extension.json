@@ -3,7 +3,7 @@
   "name": "Welcome Badge",
   "version": "v1.0.0",
   "author": "Ciesoc",
-  "description": "Displays a Canary build greeting pill in the App Bar and logs execution events.",
+  "description": "Displays the active build version pill in the App Bar and logs execution events.",
   "enabled": true,
   "permissions": [
     "ui:appbar",

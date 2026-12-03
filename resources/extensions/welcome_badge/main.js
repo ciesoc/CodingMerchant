@@ -14,7 +14,7 @@
       var badge = document.createElement('span');
       badge.className = 'cm-ext-pill';
       badge.title = 'Extension: welcome_badge v1.0.0';
-      badge.textContent = 'Canary · 20261203';
+      badge.textContent = (ctx && ctx.info && ctx.info.app_tag) ? ctx.info.app_tag : 'v20261203 - Alpha';
       slot.appendChild(badge);
 
       if (ctx && ctx.info && ctx.info.platform) {

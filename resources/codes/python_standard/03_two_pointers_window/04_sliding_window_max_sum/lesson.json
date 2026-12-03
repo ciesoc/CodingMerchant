@@ -1,0 +1,46 @@
+{
+  "title": "Sliding Window Max Sum (定长滑动窗口最大和)",
+  "title_i18n": {
+    "zh_cn": "滑动窗口最大子数组和 (Sliding Window)",
+    "zh_tw": "滑動視窗最大子陣列和 (Sliding Window)",
+    "en_us": "Sliding Window Maximum Sum (k=3)"
+  },
+  "description": "Maintain a fixed-size window sum in O(1) per slide by adding the entering element and subtracting the leaving one.",
+  "difficulty": "Beginner",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    4,
+    2,
+    1,
+    7,
+    8,
+    1,
+    2,
+    8,
+    1,
+    0
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "mark": [
+      3,
+      7
+    ],
+    "compare": [
+      6
+    ],
+    "done": [
+      9
+    ]
+  },
+  "tags": [
+    "sliding-window",
+    "two-pointers",
+    "O(n)"
+  ]
+}

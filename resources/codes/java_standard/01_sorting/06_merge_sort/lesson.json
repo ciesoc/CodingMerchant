@@ -1,0 +1,51 @@
+{
+  "title": "Merge Sort (归并排序)",
+  "title_i18n": {
+    "zh_cn": "归并排序 (Merge Sort)",
+    "zh_tw": "合併排序 (Merge Sort)",
+    "en_us": "Merge Sort"
+  },
+  "description": "Stable divide-and-conquer algorithm splitting the array recursively and merging sorted halves.",
+  "difficulty": "Intermediate",
+  "entry": "Main.java",
+  "user_entry": "Solution.java",
+  "language": "Java",
+  "default_input": [
+    38,
+    27,
+    43,
+    3,
+    9,
+    82,
+    10
+  ],
+  "line_map": {
+    "init": [
+      1,
+      15
+    ],
+    "compare": [
+      7
+    ],
+    "set": [
+      7,
+      8,
+      10,
+      11
+    ],
+    "mark": [
+      16
+    ],
+    "sorted": [
+      19
+    ],
+    "done": [
+      21
+    ]
+  },
+  "tags": [
+    "sorting",
+    "divide-and-conquer",
+    "stable"
+  ]
+}

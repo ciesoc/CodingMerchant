@@ -1,0 +1,382 @@
+/*
+ * Theme: Material You (Google Cloud Platform Console · GM3 / Material Design 3)
+ * Author: Ciesoc · Version: v1.0
+ */
+
+:root {
+  /* GM3 Tonal Surface Hierarchy (GCP Console Surface Palette) */
+  --cm-bg-canvas: #f0f4f9;
+  --cm-bg-surface: #ffffff;
+  --cm-bg-surface-alt: #e9eef6;
+  --cm-bg-elevated: #f8fafd;
+  --cm-bg-hover: rgba(11, 87, 208, 0.06);
+  --cm-bg-active-pill: #d3e3fd;
+
+  /* GM3 On-Surface Ink */
+  --cm-text-primary: #1f1f1f;
+  --cm-text-secondary: #444746;
+  --cm-text-muted: #747775;
+  --cm-text-on-primary: #ffffff;
+  --cm-on-primary-container: #041e49;
+
+  /* GM3 Primary / Secondary / Semantic Tokens */
+  --cm-primary: #0b57d0;
+  --cm-primary-hover: #0842a0;
+  --cm-primary-subtle: #d3e3fd;
+  --cm-secondary-container: #c2e7ff;
+  --cm-on-secondary-container: #001d35;
+  --cm-success: #146c2e;
+  --cm-success-subtle: #c4eed0;
+  --cm-warning: #e37400;
+  --cm-warning-subtle: #feefc3;
+  --cm-danger: #b3261e;
+  --cm-danger-subtle: #f9dedc;
+  --cm-purple: #65558f;
+  --cm-purple-subtle: #eaddff;
+
+  /* GM3 Outline & Shape Scale */
+  --cm-border: #dde3ea;
+  --cm-border-subtle: #e7ecf3;
+  --cm-outline: #747775;
+  --cm-radius-sm: 10px;
+  --cm-radius-md: 16px;
+  --cm-radius-lg: 24px;
+  --cm-radius-pill: 9999px;
+
+  /* GM3 Tonal Elevation */
+  --cm-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px 1px rgba(11, 87, 208, 0.04);
+  --cm-shadow-sm: 0 2px 6px 2px rgba(11, 87, 208, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --cm-shadow-appbar: none;
+
+  /* Google Typography */
+  --cm-font-sans: "Google Sans", "Google Sans Text", "Roboto", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cm-font-mono: "JetBrains Mono", "Roboto Mono", "Google Sans Mono", Consolas, monospace;
+
+  /* Code & Syntax Highlighting */
+  --cm-code-bg: #f8fafd;
+  --cm-code-gutter: #eef3fb;
+  --cm-code-text: #1f1f1f;
+  --cm-hl-keyword: #0b57d0;
+  --cm-hl-string: #146c2e;
+  --cm-hl-comment: #747775;
+  --cm-hl-number: #a85500;
+  --cm-hl-macro: #65558f;
+  --cm-hl-meta: #b3261e;
+
+  /* Visualizer Stage Colors */
+  --cm-bar-default: #1b6ef3;
+  --cm-bar-compare: #f29900;
+  --cm-bar-swap: #db372d;
+  --cm-bar-sorted: #188038;
+  --cm-bar-pivot: #7e57c2;
+}
+
+/* GCP Material You Top Utility Bar */
+.cm-appbar {
+  height: 58px;
+  background: var(--cm-bg-canvas);
+  border-bottom: 1px solid var(--cm-border-subtle);
+  box-shadow: none;
+  padding: 0 18px;
+}
+
+.cm-logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--cm-primary-subtle);
+  box-shadow: 0 1px 4px rgba(11, 87, 208, 0.18);
+}
+
+.cm-project-picker {
+  border-radius: var(--cm-radius-pill);
+  border: 1px solid var(--cm-border);
+  background: var(--cm-bg-surface);
+  padding: 0 12px;
+  height: 34px;
+}
+
+.cm-omnibox {
+  height: 38px;
+  border-radius: var(--cm-radius-pill);
+  background: #e9eef6;
+  padding: 0 16px;
+}
+
+.cm-omnibox:focus-within {
+  background: var(--cm-bg-surface);
+  box-shadow: 0 2px 8px rgba(11, 87, 208, 0.14);
+}
+
+.cm-brand-badge {
+  background: var(--cm-secondary-container);
+  color: var(--cm-on-secondary-container);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: var(--cm-radius-pill);
+}
+
+/* GCP Left Navigation Drawer (GM3 Rail & Pill Indicators) */
+.cm-drawer {
+  background: var(--cm-bg-canvas);
+  border-right: 1px solid var(--cm-border-subtle);
+  padding: 12px 12px;
+}
+
+.cm-drawer-item {
+  border-radius: var(--cm-radius-pill);
+  padding: 9px 14px;
+  color: var(--cm-text-secondary);
+}
+
+.cm-drawer-item.active {
+  background: var(--cm-bg-active-pill);
+  color: var(--cm-on-primary-container);
+}
+
+/* GCP Sub-header Context Strip */
+.cm-subheader {
+  background: var(--cm-bg-surface);
+  border-bottom: 1px solid var(--cm-border-subtle);
+  border-radius: 16px 0 0 0;
+  padding: 14px 28px;
+}
+
+.cm-gcp-main {
+  background: var(--cm-bg-surface);
+  border-top: 1px solid var(--cm-border-subtle);
+  border-left: 1px solid var(--cm-border-subtle);
+  border-radius: 18px 0 0 0;
+}
+
+/* GM3 Navigation Pills */
+.cm-nav-link {
+  padding: 7px 14px;
+  border-radius: var(--cm-radius-pill);
+  color: var(--cm-text-secondary);
+}
+
+.cm-nav-link.active {
+  background: var(--cm-bg-active-pill);
+  color: var(--cm-on-primary-container);
+  font-weight: 600;
+}
+
+.cm-ext-pill {
+  background: var(--cm-success-subtle);
+  color: var(--cm-success);
+  border: none;
+  padding: 4px 12px;
+  font-weight: 600;
+}
+
+/* GM3 Select & Input Controls */
+.cm-select,
+.cm-input {
+  height: 34px;
+  border-radius: var(--cm-radius-pill);
+  padding: 0 12px;
+  background: var(--cm-bg-surface);
+  border: 1px solid var(--cm-border);
+}
+
+.cm-select:focus,
+.cm-input:focus {
+  border-color: var(--cm-primary);
+  box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.14);
+}
+
+/* GM3 Filled / Outlined Pill Buttons */
+.cm-btn {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--cm-radius-pill);
+  border: 1px solid var(--cm-border);
+  background: var(--cm-bg-surface);
+  color: var(--cm-primary);
+  font-weight: 500;
+}
+
+.cm-btn:hover:not(:disabled) {
+  background: var(--cm-bg-hover);
+  border-color: var(--cm-primary);
+}
+
+.cm-btn-primary {
+  background: var(--cm-primary);
+  color: var(--cm-text-on-primary);
+  border-color: transparent;
+  box-shadow: 0 1px 3px rgba(11, 87, 208, 0.25);
+}
+
+.cm-btn-primary:hover:not(:disabled) {
+  background: var(--cm-primary-hover);
+  box-shadow: 0 2px 6px rgba(11, 87, 208, 0.32);
+}
+
+.cm-btn-sm {
+  height: 28px;
+  padding: 0 12px;
+}
+
+/* GCP Dashboard Cards & Tables */
+.cm-lang-card {
+  border-radius: 18px;
+  border: 1px solid var(--cm-border);
+  background: var(--cm-bg-elevated);
+  box-shadow: var(--cm-shadow-xs);
+  padding: 20px;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms ease, background-color 200ms ease;
+}
+
+.cm-lang-card:hover {
+  background: var(--cm-bg-surface);
+  border-color: #a8c7fa;
+  box-shadow: var(--cm-shadow-sm);
+  transform: translateY(-2px);
+}
+
+.cm-lang-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(11, 87, 208, 0.16);
+}
+
+.cm-card {
+  border-radius: var(--cm-radius-md);
+  border: 1px solid var(--cm-border);
+  background: var(--cm-bg-elevated);
+  box-shadow: var(--cm-shadow-xs);
+}
+
+.cm-table th {
+  background: var(--cm-bg-surface-alt);
+}
+
+/* Workspace GM3 Surface Panes */
+.cm-workspace {
+  height: calc(100vh - 58px);
+  background: var(--cm-bg-canvas);
+  gap: 10px;
+  padding: 10px;
+}
+
+.cm-sidebar {
+  background: var(--cm-bg-surface);
+  border: 1px solid var(--cm-border-subtle);
+  border-radius: var(--cm-radius-md);
+  box-shadow: var(--cm-shadow-xs);
+  padding: 14px 10px;
+}
+
+.cm-lesson-item {
+  border-radius: var(--cm-radius-pill);
+  padding: 8px 14px;
+  margin-bottom: 4px;
+}
+
+.cm-lesson-item.active {
+  background: var(--cm-bg-active-pill);
+  color: var(--cm-on-primary-container);
+}
+
+.cm-ws-main {
+  gap: 10px;
+}
+
+.cm-pane {
+  border: 1px solid var(--cm-border-subtle);
+  border-radius: var(--cm-radius-md);
+  box-shadow: var(--cm-shadow-xs);
+  background: var(--cm-bg-surface);
+}
+
+.cm-pane:last-child {
+  border-right: 1px solid var(--cm-border-subtle);
+  background: var(--cm-bg-elevated);
+}
+
+.cm-stage-canvas {
+  border-radius: 18px;
+  border: 1px solid var(--cm-border-subtle);
+  box-shadow: var(--cm-shadow-xs);
+  background: var(--cm-bg-surface);
+}
+
+.cm-bar-rect {
+  border-radius: 10px 10px 4px 4px;
+}
+
+.cm-controls-card,
+.cm-console-card {
+  border-radius: var(--cm-radius-md);
+  border: 1px solid var(--cm-border-subtle);
+  box-shadow: var(--cm-shadow-xs);
+}
+
+.cm-docs-layout {
+  min-height: calc(100vh - 58px);
+  padding: 10px;
+  gap: 10px;
+}
+
+.cm-docs-paper {
+  border-radius: var(--cm-radius-lg);
+  border: 1px solid var(--cm-border-subtle);
+  box-shadow: var(--cm-shadow-xs);
+  margin: 10px auto;
+}
+
+.cm-segmented {
+  background: var(--cm-bg-surface-alt);
+  border-color: var(--cm-border);
+}
+
+.cm-seg-btn.active {
+  background: var(--cm-bg-active-pill);
+  color: var(--cm-on-primary-container);
+  box-shadow: none;
+}
+
+.cm-code-gutter {
+  background: var(--cm-code-gutter);
+}
+
+.cm-code-line.is-exec {
+  border-radius: 6px;
+}
+
+/* Material You Developer Master Hero & Independent Feature Rows */
+.cm-dev-hero-btn {
+  border-radius: 20px;
+  background: var(--cm-bg-surface);
+  border-color: var(--cm-border);
+  box-shadow: var(--cm-shadow-xs);
+}
+
+.cm-dev-hero-btn.is-active {
+  background: #e8f0fe;
+  border-color: var(--cm-primary);
+}
+
+.cm-dev-hero-icon {
+  border-radius: 16px;
+  background: var(--cm-bg-surface-alt);
+}
+
+.cm-dev-feature-row {
+  border-radius: 16px;
+  background: var(--cm-bg-surface);
+}
+
+.cm-sec-hero-card {
+  border-radius: 20px;
+}
+
+.cm-setup-stage {
+  background: var(--cm-bg-surface);
+  border-color: var(--cm-border-subtle);
+}
+

@@ -5,10 +5,45 @@
     "zh_tw": "快速排序 (Quick Sort)",
     "en_us": "Quick Sort"
   },
-  "description": "Divide-and-conquer sorting algorithm using Lomuto partitioning around a pivot element.",
+  "description": "Divide-and-conquer sorting by partitioning elements around a chosen pivot.",
   "difficulty": "Intermediate",
   "entry": "main.cpp",
+  "user_entry": "user.cpp",
   "language": "C++",
-  "default_input": [42, 17, 89, 23, 56, 11, 38, 70],
-  "tags": ["sorting", "O(n log n)", "divide-and-conquer"]
+  "default_input": [
+    38,
+    27,
+    43,
+    3,
+    9,
+    82,
+    10
+  ],
+  "line_map": {
+    "mark": [
+      5
+    ],
+    "compare": [
+      8
+    ],
+    "swap": [
+      9,
+      13
+    ],
+    "sorted": [
+      14
+    ],
+    "init": [
+      17,
+      18
+    ],
+    "done": [
+      23
+    ]
+  },
+  "tags": [
+    "sorting",
+    "divide-and-conquer",
+    "O(n log n)"
+  ]
 }

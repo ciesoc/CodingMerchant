@@ -1,7 +1,7 @@
 # Coding Merchant Web API Reference
 
 > **Base URL**: `http://localhost:7963/api`  
-> **Release**: `Canary · Build 20261203`  
+> **Release**: `v20261203 - Alpha · Build 20261203`  
 > **Content-Type**: `application/json; charset=utf-8`
 
 Coding Merchant exposes a pure Go RESTful Web API powered by the standard library `net/http` server and persisted with `modernc.org/sqlite`.
@@ -21,7 +21,7 @@ Coding Merchant exposes a pure Go RESTful Web API powered by the standard librar
 {
   "app": {
     "name": "Coding Merchant",
-    "channel": "Canary",
+    "channel": "Alpha",
     "build": "20261203"
   },
   "platform": "windows_amd64",

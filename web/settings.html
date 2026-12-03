@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings · Coding Merchant</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+  <header class="cm-appbar">
+    <div class="cm-appbar-left">
+      <button id="cm-drawer-toggle" class="cm-icon-btn" title="Navigation menu" aria-label="Navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+      <a class="cm-logo" href="/">
+        <img class="cm-logo-img" src="/assets/logo.jpg" alt="Coding Merchant">
+        <span data-i18n="app.title">Coding Merchant</span>
+      </a>
+    </div>
+
+    <div class="cm-omnibox-wrap">
+      <div class="cm-omnibox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--cm-text-muted);flex-shrink:0;"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input id="cm-omnibox-input" type="text" data-i18n-placeholder="gcp.search_placeholder" placeholder="Search algorithms, packages, API docs ( / )" autocomplete="off">
+        <span class="cm-omnibox-kbd">/</span>
+      </div>
+      <div id="cm-omnibox-dropdown" class="cm-omnibox-dropdown"></div>
+    </div>
+
+    <div class="cm-appbar-right">
+      <div id="cm-extension-appbar-slot" class="cm-ext-slot"></div>
+    </div>
+  </header>
+
+  <div class="cm-gcp-shell">
+    <aside class="cm-drawer">
+      <div class="cm-drawer-section" data-i18n="gcp.drawer_core">核心控制台</div>
+      <a class="cm-drawer-item" href="/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span data-i18n="nav.home">云端概览</span>
+      </a>
+      <a class="cm-drawer-item" href="/workspace">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+        <span data-i18n="nav.workspace">算法工作台</span>
+      </a>
+      <a class="cm-drawer-item" href="/docs">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        <span data-i18n="nav.docs">开发文档</span>
+      </a>
+
+      <div class="cm-drawer-divider"></div>
+      <div class="cm-drawer-section" data-i18n="gcp.drawer_resources">平台与系统</div>
+      <a class="cm-drawer-item active" href="/settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
+        <span data-i18n="nav.settings">设置</span>
+      </a>
+      <a class="cm-drawer-item" href="/about">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span data-i18n="nav.about">关于</span>
+      </a>
+    </aside>
+
+    <div class="cm-gcp-main">
+      <div class="cm-subheader">
+        <div>
+          <h1 class="cm-subheader-title" data-i18n="settings.title">控制台设置</h1>
+          <div class="cm-meta-strip" data-i18n="settings.subtitle">管理主题外观、国际化语言、扩展插件与沙盒运行参数</div>
+        </div>
+        <div id="cm-settings-status" class="cm-chip" style="display:none;"></div>
+      </div>
+
+      <main class="cm-container">
+        <div class="cm-settings-shell">
+          <!-- Settings Subcategories -->
+          <nav class="cm-settings-nav" id="cm-settings-nav">
+            <button class="cm-settings-tab active" data-tab="themes">
+              <span data-i18n="settings.cat_themes">Themes · 主题外观</span>
+              <span class="cm-chip" id="cm-count-themes">0</span>
+            </button>
+            <button class="cm-settings-tab" data-tab="extensions">
+              <span data-i18n="settings.cat_extensions">Extensions · 扩展插件</span>
+              <span class="cm-chip" id="cm-count-exts">0</span>
+            </button>
+            <button class="cm-settings-tab" data-tab="languages">
+              <span data-i18n="settings.cat_languages">Languages · 多语言</span>
+              <span class="cm-chip" id="cm-count-langs">0</span>
+            </button>
+            <button class="cm-settings-tab" data-tab="security">
+              <span data-i18n="settings.cat_security">安全保护</span>
+              <span class="cm-chip cm-chip-ok" id="cm-sec-nav-badge">ON</span>
+            </button>
+            <button class="cm-settings-tab" data-tab="developer">
+              <span data-i18n="settings.cat_dev">开发者选项</span>
+              <span class="cm-chip" id="cm-dev-badge">OFF</span>
+            </button>
+            <button class="cm-settings-tab" data-tab="general" data-dev-only="true" style="display:none;">
+              <span data-i18n="settings.cat_general">常规与沙盒</span>
+            </button>
+            <button class="cm-settings-tab" data-tab="database" data-dev-only="true" style="display:none;">
+              <span data-i18n="settings.cat_database">SQLite 与维护</span>
+            </button>
+          </nav>
+
+          <!-- Subcategory Panels -->
+          <div>
+            <!-- 1. Themes -->
+            <section id="tab-themes" class="cm-settings-panel">
+              <div class="cm-card">
+                <div class="cm-widget-header">
+                  <span data-i18n="settings.cat_themes">Themes · 主题外观</span>
+                </div>
+                <div id="cm-themes-grid" class="cm-option-grid"></div>
+              </div>
+            </section>
+
+            <!-- 2. Extensions -->
+            <section id="tab-extensions" class="cm-settings-panel" style="display:none;">
+              <div class="cm-card">
+                <div class="cm-widget-header">
+                  <span data-i18n="settings.cat_extensions">Extensions · 扩展插件</span>
+                </div>
+                <div id="cm-extensions-grid" class="cm-option-grid"></div>
+              </div>
+            </section>
+
+            <!-- 3. Languages -->
+            <section id="tab-languages" class="cm-settings-panel" style="display:none;">
+              <div class="cm-card">
+                <div class="cm-widget-header">
+                  <span data-i18n="settings.cat_languages">Languages · 多语言</span>
+                </div>
+                <div id="cm-languages-grid" class="cm-option-grid"></div>
+              </div>
+            </section>
+
+            <!-- 4. Security Protection (Merchant Security Model) -->
+            <section id="tab-security" class="cm-settings-panel" style="display:none;">
+              <div class="cm-card" style="margin-bottom:16px;">
+                <div class="cm-widget-header">
+                  <span data-i18n="settings.cat_security">安全保护</span>
+                  <span class="cm-chip cm-chip-ok" id="cm-sec-state-chip">ON</span>
+                </div>
+
+                <!-- Big Status Card -->
+                <div id="cm-sec-hero-card" class="cm-sec-hero-card is-running">
+                  <div class="cm-dev-hero-left">
+                    <div class="cm-sec-hero-icon" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="cm-dev-hero-title" id="cm-sec-hero-title" data-i18n="security.hero_running">Merchant Security Model 正在运行中</div>
+                      <div class="cm-dev-hero-desc" id="cm-sec-hero-desc" data-i18n="security.hero_desc_on">多层沙盒注入防护已激活，正在拦截高危代码与路径越界请求。</div>
+                    </div>
+                  </div>
+                  <button type="button" id="cm-sec-master-btn" class="cm-btn" style="min-width:116px;font-weight:600;" data-i18n="security.btn_disable">关闭保护</button>
+                </div>
+
+                <!-- Plan A + Plan B Toggles -->
+                <div class="cm-dev-features-header">
+                  <span class="cm-dev-features-title" data-i18n="security.schemes_heading">安全防御方案配置</span>
+                  <span id="cm-sec-schemes-hint" class="cm-dev-locked-hint" data-i18n="security.hint_locked">由安全总开关统一启用；开启开发者选项中的「自定义安全方案」后可独立开关</span>
+                </div>
+
+                <div id="cm-sec-plans-list" class="cm-dev-features-list is-locked">
+                  <div class="cm-dev-feature-row" id="cm-sec-row-a">
+                    <div class="cm-dev-feature-info">
+                      <div class="cm-dev-feature-name" data-i18n="security.plan_a_title">方案 A · 沙盒静态审查与进程树隔离</div>
+                      <div class="cm-dev-feature-desc" data-i18n="security.plan_a_desc">编译/运行前执行 AST 与高危模块审查（阻止 os/exec、子进程、文件系统越权），清洗宿主环境变量并限制并发与 Windows Job / Unix 进程组。</div>
+                    </div>
+                    <label class="cm-switch" aria-label="Security Plan A">
+                      <input id="sec-plan-a" type="checkbox" checked disabled>
+                      <span class="cm-switch-track"><span class="cm-switch-thumb"></span></span>
+                    </label>
+                  </div>
+
+                  <div class="cm-dev-feature-row" id="cm-sec-row-b">
+                    <div class="cm-dev-feature-info">
+                      <div class="cm-dev-feature-name" data-i18n="security.plan_b_title">方案 B · API 路径边界与请求速率防护</div>
+                      <div class="cm-dev-feature-desc" data-i18n="security.plan_b_desc">严格校验所有资源标识符与路径边界防止目录穿越，限制请求体大小（256 KB）并启用单 IP 沙盒执行速率限制。</div>
+                    </div>
+                    <label class="cm-switch" aria-label="Security Plan B">
+                      <input id="sec-plan-b" type="checkbox" checked disabled>
+                      <span class="cm-switch-track"><span class="cm-switch-thumb"></span></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Security Password Management -->
+              <div class="cm-card">
+                <div class="cm-widget-header">
+                  <span data-i18n="security.pwd_heading">安全密码管理</span>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="cm-chip" id="cm-sec-pwd-chip"></span>
+                    <span class="cm-chip" id="cm-sec-cookie-chip" style="display:none;"></span>
+                  </div>
+                </div>
+                <p style="margin:0 0 14px;font-size:13px;color:var(--cm-text-secondary);line-height:1.55;" data-i18n="security.pwd_desc">设置保护密码后，进入开发者模式、关闭 Merchant Security Model 或重新载入初始化均需验证；验证一次在当前浏览器保留 3 小时凭证。</p>
+
+                <div class="cm-form-grid">
+                  <label class="cm-field" id="sec-cur-pwd-wrap" style="display:none;">
+                    <span>当前安全密码 (Current Password)</span>
+                    <input id="sec-cur-pwd" type="password" class="cm-input" autocomplete="current-password">
+                  </label>
+                  <label class="cm-field">
+                    <span>新安全密码 (New Password)</span>
+                    <input id="sec-new-pwd" type="password" class="cm-input" autocomplete="new-password">
+                  </label>
+                  <label class="cm-field">
+                    <span>确认安全密码 (Confirm Password)</span>
+                    <input id="sec-confirm-pwd" type="password" class="cm-input" autocomplete="new-password">
+                  </label>
+                </div>
+
+                <div id="cm-sec-pwd-msg" style="min-height:18px;margin-top:10px;font-size:12.5px;color:var(--cm-danger);"></div>
+
+                <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" id="cm-sec-lock-btn" class="cm-btn" style="display:none;" data-i18n="security.lock_now">立即锁定凭证</button>
+                    <button type="button" id="cm-sec-clear-pwd-btn" class="cm-btn" style="display:none;color:var(--cm-danger);" data-i18n="security.clear_pwd">清除密码（设为无限制）</button>
+                  </div>
+                  <button type="button" id="cm-sec-save-pwd-btn" class="cm-btn cm-btn-primary" data-i18n="security.save_pwd">保存安全密码</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. General & Sandbox -->
+            <section id="tab-general" class="cm-settings-panel" style="display:none;">
+              <div class="cm-card">
+                <div class="cm-widget-header">
+                  <span data-i18n="settings.cat_general">常规与沙盒</span>
+                </div>
+                <div class="cm-form-grid">
+                  <label class="cm-field">
+                    <span>Default Package (defaults.package)</span>
+                    <select id="cfg-default-pkg" class="cm-select"></select>
+                  </label>
+                  <label class="cm-field">
+                    <span>Execution Timeout (ms)</span>
+                    <input id="cfg-timeout-ms" type="number" class="cm-input" min="500" max="60000">
+                  </label>
+                  <label class="cm-field">
+                    <span>Compile Timeout (ms)</span>
+                    <input id="cfg-compile-timeout-ms" type="number" class="cm-input" min="1000" max="120000">
+                  </label>
+                  <label class="cm-field">
+                    <span>Max Trace Steps</span>
+                    <input id="cfg-max-steps" type="number" class="cm-input" min="50" max="20000">
+                  </label>
+                </div>
+                <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+                  <button id="cm-save-general-btn" class="cm-btn cm-btn-primary" data-i18n="settings.save">保存配置</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 6. Developer Options -->
+            <section id="tab-developer" class="cm-settings-panel" style="display:none;">
+              <div class="cm-card">
+                <div class="cm-widget-header">
+                  <span data-i18n="settings.cat_dev">开发者选项</span>
+                  <span class="cm-chip" id="cm-dev-state-chip">OFF</span>
+                </div>
+
+                <!-- Master Big Button -->
+                <button type="button" id="cm-dev-master-btn" class="cm-dev-hero-btn" role="switch" aria-checked="false">
+                  <div class="cm-dev-hero-left">
+                    <div class="cm-dev-hero-icon" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="cm-dev-hero-title">
+                        <span data-i18n="settings.dev_master_title">开发者选项总开关</span>
+                      </div>
+                      <div class="cm-dev-hero-desc" data-i18n="settings.dev_master_desc">点击启用或关闭所有开发者调试与维护能力；开启后可单独微调下方每项功能开关。</div>
+                      <div id="cm-dev-status-text" style="margin-top:8px;font-size:12px;color:var(--cm-text-muted);"></div>
+                    </div>
+                  </div>
+                  <span id="cm-dev-master-cta" class="cm-dev-hero-cta" data-i18n="settings.dev_btn_enable">开启开发者选项</span>
+                </button>
+
+                <!-- Independent Sub-feature Controls -->
+                <div class="cm-dev-features-header">
+                  <span class="cm-dev-features-title" data-i18n="settings.dev_features_heading">独立功能控制</span>
+                  <span id="cm-dev-locked-hint" class="cm-dev-locked-hint" data-i18n="settings.dev_locked_hint">请先点击上方「开发者选项」大按钮以启用独立子功能控制</span>
+                </div>
+
+                <div id="cm-dev-features-list" class="cm-dev-features-list is-locked">
+                  <div class="cm-dev-feature-row" data-feature-row="underlying_code">
+                    <div class="cm-dev-feature-info">
+                      <div class="cm-dev-feature-name" data-i18n="settings.dev_feat_underlying_title">用户代码 / 底层代码切换</div>
+                      <div class="cm-dev-feature-desc" data-i18n="settings.dev_feat_underlying_desc">在工作台代码栏显示「用户代码 / 底层代码」切换按钮，查看或编辑带有 cmtracer 埋点的完整源码。</div>
+                    </div>
+                    <label class="cm-switch" aria-label="Underlying Code Switcher">
+                      <input id="feat-underlying-code" type="checkbox" disabled>
+                      <span class="cm-switch-track"><span class="cm-switch-thumb"></span></span>
+                    </label>
+                  </div>
+
+                  <div class="cm-dev-feature-row" data-feature-row="general_sandbox">
+                    <div class="cm-dev-feature-info">
+                      <div class="cm-dev-feature-name" data-i18n="settings.dev_feat_general_title">常规与沙盒参数</div>
+                      <div class="cm-dev-feature-desc" data-i18n="settings.dev_feat_general_desc">在设置导航中显示「常规与沙盒」子页，自定义默认语言包、编译/执行超时与最大跟踪步数。</div>
+                    </div>
+                    <label class="cm-switch" aria-label="General & Sandbox Tab">
+                      <input id="feat-general-sandbox" type="checkbox" disabled>
+                      <span class="cm-switch-track"><span class="cm-switch-thumb"></span></span>
+                    </label>
+                  </div>
+
+                  <div class="cm-dev-feature-row" data-feature-row="sqlite_maintenance">
+                    <div class="cm-dev-feature-info">
+                      <div class="cm-dev-feature-name" data-i18n="settings.dev_feat_sqlite_title">SQLite 与维护</div>
+                      <div class="cm-dev-feature-desc" data-i18n="settings.dev_feat_sqlite_desc">在设置导航中显示「SQLite 与维护」子页，查看本地数据库统计或清空历史执行记录。</div>
+                    </div>
+                    <label class="cm-switch" aria-label="SQLite & Maintenance Tab">
+                      <input id="feat-sqlite-maintenance" type="checkbox" disabled>
+                      <span class="cm-switch-track"><span class="cm-switch-thumb"></span></span>
+                    </label>
+                  </div>
+
+                  <div class="cm-dev-feature-row" data-feature-row="custom_security">
+                    <div class="cm-dev-feature-info">
+                      <div class="cm-dev-feature-name" data-i18n="settings.dev_feat_custom_sec_title">自定义安全方案</div>
+                      <div class="cm-dev-feature-desc" data-i18n="settings.dev_feat_custom_sec_desc">在安全保护页中解锁「方案 A」与「方案 B」的独立开关控制（默认由安全总开关统一锁定开启）。</div>
+                    </div>
+                    <label class="cm-switch" aria-label="Custom Security Schemes">
+                      <input id="feat-custom-security" type="checkbox" disabled>
+                      <span class="cm-switch-track"><span class="cm-switch-thumb"></span></span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Reload Initialization Wizard -->
+                <div class="cm-dev-reset-box">
+                  <div class="cm-dev-feature-info">
+                    <div class="cm-dev-feature-name" data-i18n="settings.dev_reload_setup_title">重新载入初始化向导</div>
+                    <div class="cm-dev-feature-desc" data-i18n="settings.dev_reload_setup_desc">保留所有 SQLite 草稿、历史记录、语言/主题及安全密码数据，重新进入开机引导流程（未完成初始化前将全局拦截所有页面）。</div>
+                  </div>
+                  <button type="button" id="cm-reload-setup-btn" class="cm-btn" disabled data-i18n="settings.dev_reload_setup_btn">重新载入初始化</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. Database & Maintenance -->
+            <section id="tab-database" class="cm-settings-panel" style="display:none;">
+              <div class="cm-card">
+                <div class="cm-widget-header">
+                  <span data-i18n="settings.cat_database">SQLite 与维护</span>
+                </div>
+                <div id="cm-settings-db-kv" class="cm-kv-list" style="margin-bottom:16px;"></div>
+                <button id="cm-clear-history-btn" class="cm-btn" style="color:var(--cm-danger);" data-i18n="settings.clear_history">清空执行记录</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      const ctx = await window.CodingMerchant.ready;
+      if (!ctx) return;
+      const t = window.CodingMerchant.t;
+
+      const statusChip = document.getElementById('cm-settings-status');
+      function flashStatus(msg, isError) {
+        statusChip.style.display = 'inline-flex';
+        statusChip.className = 'cm-chip ' + (isError ? 'cm-chip-err' : 'cm-chip-ok');
+        statusChip.textContent = msg;
+        setTimeout(function () { statusChip.style.display = 'none'; }, 2800);
+      }
+
+      // Subcategory tab switching
+      const tabs = document.querySelectorAll('.cm-settings-tab');
+      const panels = document.querySelectorAll('.cm-settings-panel');
+      const defs = (ctx && ctx.info && ctx.info.defaults) || {};
+      let devModeEnabled = Boolean(defs.developer_mode);
+      let devFeatures = normalizeDevFeatures(defs.developer_features);
+      let secState = {
+        enabled: ctx.info && ctx.info.security ? ctx.info.security.enabled !== false : true,
+        plan_a: ctx.info && ctx.info.security ? ctx.info.security.plan_a !== false : true,
+        plan_b: ctx.info && ctx.info.security ? ctx.info.security.plan_b !== false : true,
+        has_password: Boolean(ctx.info && ctx.info.has_password),
+        unlocked: Boolean(ctx.info && ctx.info.security_unlocked),
+        expires_at: (ctx.info && ctx.info.security_expires_at) || ''
+      };
+      let currentTab = 'themes';
+
+      function normalizeDevFeatures(raw) {
+        const src = raw || {};
+        return {
+          underlying_code: src.underlying_code !== false,
+          general_sandbox: src.general_sandbox !== false,
+          sqlite_maintenance: src.sqlite_maintenance !== false,
+          custom_security: Boolean(src.custom_security)
+        };
+      }
+
+      function isDevTabAllowed(tabName) {
+        if (tabName === 'general') return devModeEnabled && devFeatures.general_sandbox;
+        if (tabName === 'database') return devModeEnabled && devFeatures.sqlite_maintenance;
+        return true;
+      }
+
+      function switchTab(tabName) {
+        if (!isDevTabAllowed(tabName)) {
+          tabName = 'themes';
+        }
+        currentTab = tabName;
+        tabs.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tabName); });
+        panels.forEach(function (p) { p.style.display = p.id === 'tab-' + tabName ? 'block' : 'none'; });
+      }
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const name = btn.getAttribute('data-tab');
+          if (!isDevTabAllowed(name)) return;
+          window.location.hash = name;
+          switchTab(name);
+        });
+      });
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash && document.getElementById('tab-' + initialHash)) {
+        switchTab(initialHash);
+      }
+
+      async function ensureSecurityUnlocked(desc) {
+        if (!secState.has_password || secState.unlocked) {
+          return true;
+        }
+        const ok = await window.CodingMerchant.promptSecurityPassword({ desc: desc });
+        if (ok) {
+          secState.unlocked = true;
+          if (ok.expires_at) secState.expires_at = ok.expires_at;
+          syncSecurityUI();
+          return true;
+        }
+        return false;
+      }
+
+      // Themes Subcategory
+      async function renderThemes() {
+        const resp = await window.CMAPI.getThemes();
+        const themes = resp.themes || [];
+        document.getElementById('cm-count-themes').textContent = String(themes.length);
+        const grid = document.getElementById('cm-themes-grid');
+        grid.innerHTML = '';
+        themes.forEach(function (theme) {
+          const isActive = theme.id === resp.active;
+          const card = document.createElement('div');
+          card.className = 'cm-option-card' + (isActive ? ' is-active' : '');
+          card.innerHTML =
+            '<div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+                '<strong>' + window.CodingMerchant.escapeHTML(theme.name) + '</strong>' +
+                '<span class="cm-chip">' + window.CodingMerchant.escapeHTML(theme.version) + '</span>' +
+              '</div>' +
+              '<div style="font-size:12px;color:var(--cm-text-muted);margin-bottom:8px;">Author: ' + window.CodingMerchant.escapeHTML(theme.author || 'Unknown') + '</div>' +
+              '<div style="font-size:13px;color:var(--cm-text-secondary);">' + window.CodingMerchant.escapeHTML(theme.description || '') + '</div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+              (isActive
+                ? '<span class="cm-chip cm-chip-ok">' + t('settings.active', 'Active') + '</span>'
+                : '<button class="cm-btn cm-btn-primary cm-btn-sm">' + t('settings.activate', 'Activate') + '</button>') +
+            '</div>';
+          if (!isActive) {
+            card.querySelector('button').addEventListener('click', async function () {
+              await window.CMAPI.activateTheme(theme.id);
+              const link = document.getElementById('cm-theme-css');
+              if (link) link.setAttribute('href', theme.css_url);
+              const sel = document.getElementById('cm-theme-select');
+              if (sel) sel.value = theme.id;
+              flashStatus(theme.name + ' activated');
+              renderThemes();
+            });
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      // Extensions Subcategory
+      async function renderExtensions() {
+        const resp = await window.CMAPI.getExtensions();
+        const exts = resp.extensions || [];
+        document.getElementById('cm-count-exts').textContent = String(exts.length);
+        const grid = document.getElementById('cm-extensions-grid');
+        grid.innerHTML = '';
+        exts.forEach(function (ext) {
+          const card = document.createElement('div');
+          card.className = 'cm-option-card' + (ext.enabled ? ' is-active' : '');
+          const perms = (ext.permissions || []).map(function (p) { return '<span class="cm-chip">' + window.CodingMerchant.escapeHTML(p) + '</span>'; }).join(' ');
+          card.innerHTML =
+            '<div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+                '<strong>' + window.CodingMerchant.escapeHTML(ext.name) + '</strong>' +
+                '<span class="cm-chip ' + (ext.enabled ? 'cm-chip-ok' : '') + '">' + (ext.enabled ? 'Enabled' : 'Disabled') + '</span>' +
+              '</div>' +
+              '<div style="font-size:12px;color:var(--cm-text-muted);margin-bottom:8px;">' + window.CodingMerchant.escapeHTML(ext.id) + ' · ' + window.CodingMerchant.escapeHTML(ext.version) + ' · ' + window.CodingMerchant.escapeHTML(ext.author || '') + '</div>' +
+              '<p style="margin:0 0 10px;font-size:13px;color:var(--cm-text-secondary);">' + window.CodingMerchant.escapeHTML(ext.description || '') + '</p>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + perms + '</div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+              '<button class="cm-btn cm-btn-sm ' + (ext.enabled ? '' : 'cm-btn-primary') + '">' + (ext.enabled ? 'Disable' : 'Enable') + '</button>' +
+            '</div>';
+          card.querySelector('button').addEventListener('click', async function () {
+            await window.CMAPI.toggleExtension(ext.id, !ext.enabled);
+            flashStatus(ext.id + ' ' + (!ext.enabled ? 'enabled' : 'disabled'));
+            renderExtensions();
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      // Languages Subcategory
+      async function renderLanguages() {
+        const resp = await window.CMAPI.getLanguages();
+        const langs = resp.languages || [];
+        document.getElementById('cm-count-langs').textContent = String(langs.length);
+        const grid = document.getElementById('cm-languages-grid');
+        grid.innerHTML = '';
+        langs.forEach(function (lang) {
+          const isActive = lang.code === resp.active;
+          const card = document.createElement('div');
+          card.className = 'cm-option-card' + (isActive ? ' is-active' : '');
+          card.innerHTML =
+            '<div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+                '<strong>' + window.CodingMerchant.escapeHTML(lang.name) + '</strong>' +
+                '<span class="cm-chip">' + window.CodingMerchant.escapeHTML(lang.code) + '</span>' +
+              '</div>' +
+              '<div style="font-size:12px;color:var(--cm-text-muted);">' + window.CodingMerchant.escapeHTML(lang.version) + ' · ' + window.CodingMerchant.escapeHTML(lang.author || '') + '</div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+              (isActive
+                ? '<span class="cm-chip cm-chip-ok">' + t('settings.active', 'Active') + '</span>'
+                : '<button class="cm-btn cm-btn-primary cm-btn-sm">' + t('settings.activate', 'Activate') + '</button>') +
+            '</div>';
+          if (!isActive) {
+            card.querySelector('button').addEventListener('click', async function () {
+              await window.CMAPI.activateLanguage(lang.code);
+              window.location.reload();
+            });
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      // Security Protection UI Sync
+      const secNavBadge = document.getElementById('cm-sec-nav-badge');
+      const secStateChip = document.getElementById('cm-sec-state-chip');
+      const secHeroCard = document.getElementById('cm-sec-hero-card');
+      const secHeroTitle = document.getElementById('cm-sec-hero-title');
+      const secHeroDesc = document.getElementById('cm-sec-hero-desc');
+      const secMasterBtn = document.getElementById('cm-sec-master-btn');
+      const secSchemesHint = document.getElementById('cm-sec-schemes-hint');
+      const secPlansList = document.getElementById('cm-sec-plans-list');
+      const secPlanAInput = document.getElementById('sec-plan-a');
+      const secPlanBInput = document.getElementById('sec-plan-b');
+      const secRowA = document.getElementById('cm-sec-row-a');
+      const secRowB = document.getElementById('cm-sec-row-b');
+      const secPwdChip = document.getElementById('cm-sec-pwd-chip');
+      const secCookieChip = document.getElementById('cm-sec-cookie-chip');
+      const secCurPwdWrap = document.getElementById('sec-cur-pwd-wrap');
+      const secLockBtn = document.getElementById('cm-sec-lock-btn');
+      const secClearPwdBtn = document.getElementById('cm-sec-clear-pwd-btn');
+
+      function syncSecurityUI() {
+        const running = Boolean(secState.enabled);
+        const canCustom = running && devModeEnabled && devFeatures.custom_security;
+
+        if (secNavBadge) {
+          secNavBadge.textContent = running ? 'ON' : 'OFF';
+          secNavBadge.className = 'cm-chip ' + (running ? 'cm-chip-ok' : 'cm-chip-err');
+        }
+        if (secStateChip) {
+          secStateChip.textContent = running ? 'ON' : 'OFF';
+          secStateChip.className = 'cm-chip ' + (running ? 'cm-chip-ok' : 'cm-chip-err');
+        }
+        if (secHeroCard) {
+          secHeroCard.classList.toggle('is-running', running);
+          secHeroCard.classList.toggle('is-stopped', !running);
+        }
+        if (secHeroTitle) {
+          secHeroTitle.textContent = running
+            ? t('security.hero_running', 'Merchant Security Model 正在运行中')
+            : t('security.hero_stopped', 'Merchant Security Model 已关闭');
+        }
+        if (secHeroDesc) {
+          secHeroDesc.textContent = running
+            ? t('security.hero_desc_on', '多层沙盒注入防护已激活，正在拦截高危代码与路径越界请求。')
+            : t('security.hero_desc_off', '警告：所有沙盒注入防御与请求边界检查已暂停，建议立即开启保护。');
+        }
+        if (secMasterBtn) {
+          secMasterBtn.textContent = running
+            ? t('security.btn_disable', '关闭保护')
+            : t('security.btn_enable', '开启保护');
+          secMasterBtn.className = 'cm-btn ' + (running ? '' : 'cm-btn-primary');
+        }
+
+        if (secPlansList) {
+          secPlansList.classList.toggle('is-locked', !canCustom);
+        }
+        if (secSchemesHint) {
+          if (!running) {
+            secSchemesHint.textContent = t('security.hint_off', '安全总开关已关闭，方案 A 与方案 B 已强制灰显停用');
+          } else if (canCustom) {
+            secSchemesHint.textContent = t('security.hint_custom', '自定义安全方案已激活：可自由开启或关闭方案 A 与方案 B');
+          } else {
+            secSchemesHint.textContent = t('security.hint_locked', '由安全总开关统一启用；开启开发者选项中的「自定义安全方案」后可独立开关');
+          }
+        }
+
+        const planAChecked = running ? Boolean(secState.plan_a) : false;
+        const planBChecked = running ? Boolean(secState.plan_b) : false;
+        if (secPlanAInput) {
+          secPlanAInput.checked = planAChecked;
+          secPlanAInput.disabled = !canCustom;
+        }
+        if (secPlanBInput) {
+          secPlanBInput.checked = planBChecked;
+          secPlanBInput.disabled = !canCustom;
+        }
+        if (secRowA) secRowA.classList.toggle('is-enabled', canCustom && planAChecked);
+        if (secRowB) secRowB.classList.toggle('is-enabled', canCustom && planBChecked);
+
+        if (secPwdChip) {
+          secPwdChip.textContent = secState.has_password
+            ? t('security.pwd_state_set', '已设置安全保护密码')
+            : t('security.pwd_state_none', '未设置安全密码（当前所有受保护页面与操作不受限）');
+          secPwdChip.className = 'cm-chip ' + (secState.has_password ? 'cm-chip-ok' : '');
+        }
+        if (secCookieChip) {
+          if (secState.has_password) {
+            secCookieChip.style.display = 'inline-flex';
+            secCookieChip.textContent = secState.unlocked
+              ? t('security.cookie_unlocked', '3 小时免密凭证有效中')
+              : t('security.cookie_locked', '需要输入密码验证');
+            secCookieChip.className = 'cm-chip ' + (secState.unlocked ? 'cm-chip-ok' : 'cm-chip-warn');
+          } else {
+            secCookieChip.style.display = 'none';
+          }
+        }
+        if (secCurPwdWrap) {
+          secCurPwdWrap.style.display = (secState.has_password && !secState.unlocked) ? 'flex' : 'none';
+        }
+        if (secLockBtn) {
+          secLockBtn.style.display = (secState.has_password && secState.unlocked) ? 'inline-flex' : 'none';
+        }
+        if (secClearPwdBtn) {
+          secClearPwdBtn.style.display = secState.has_password ? 'inline-flex' : 'none';
+        }
+      }
+
+      const devMasterBtn = document.getElementById('cm-dev-master-btn');
+      const devMasterCTA = document.getElementById('cm-dev-master-cta');
+      const devFeaturesList = document.getElementById('cm-dev-features-list');
+      const devLockedHint = document.getElementById('cm-dev-locked-hint');
+      const devBadge = document.getElementById('cm-dev-badge');
+      const devStateChip = document.getElementById('cm-dev-state-chip');
+      const devStatusText = document.getElementById('cm-dev-status-text');
+      const reloadSetupBtn = document.getElementById('cm-reload-setup-btn');
+      const featureInputs = {
+        underlying_code: document.getElementById('feat-underlying-code'),
+        general_sandbox: document.getElementById('feat-general-sandbox'),
+        sqlite_maintenance: document.getElementById('feat-sqlite-maintenance'),
+        custom_security: document.getElementById('feat-custom-security')
+      };
+
+      function syncDevModeUI(enabled, features) {
+        const on = !!enabled;
+        devModeEnabled = on;
+        if (features) {
+          devFeatures = normalizeDevFeatures(features);
+        }
+
+        const generalTabBtn = document.querySelector('.cm-settings-tab[data-tab="general"]');
+        const dbTabBtn = document.querySelector('.cm-settings-tab[data-tab="database"]');
+        if (generalTabBtn) generalTabBtn.style.display = isDevTabAllowed('general') ? 'flex' : 'none';
+        if (dbTabBtn) dbTabBtn.style.display = isDevTabAllowed('database') ? 'flex' : 'none';
+
+        if (!isDevTabAllowed(currentTab)) {
+          window.location.hash = 'developer';
+          switchTab('developer');
+        }
+
+        if (devMasterBtn) {
+          devMasterBtn.classList.toggle('is-active', on);
+          devMasterBtn.setAttribute('aria-checked', on ? 'true' : 'false');
+        }
+        if (devMasterCTA) {
+          devMasterCTA.textContent = on
+            ? t('settings.dev_btn_disable', 'Disable Developer Options')
+            : t('settings.dev_btn_enable', 'Enable Developer Options');
+        }
+        if (devFeaturesList) {
+          devFeaturesList.classList.toggle('is-locked', !on);
+        }
+        if (devLockedHint) {
+          devLockedHint.style.display = on ? 'none' : 'inline';
+        }
+        if (reloadSetupBtn) {
+          reloadSetupBtn.disabled = !on;
+        }
+
+        Object.keys(featureInputs).forEach(function (key) {
+          const input = featureInputs[key];
+          if (!input) return;
+          const featOn = Boolean(devFeatures[key]);
+          input.checked = featOn;
+          input.disabled = !on;
+          const row = input.closest('.cm-dev-feature-row');
+          if (row) row.classList.toggle('is-enabled', on && featOn);
+        });
+
+        if (devBadge) {
+          devBadge.textContent = on ? 'ON' : 'OFF';
+          devBadge.className = 'cm-chip' + (on ? ' cm-chip-ok' : '');
+        }
+        if (devStateChip) {
+          devStateChip.textContent = on ? 'ON' : 'OFF';
+          devStateChip.className = 'cm-chip' + (on ? ' cm-chip-ok' : '');
+        }
+        if (devStatusText) {
+          devStatusText.textContent = on
+            ? t('settings.dev_mode_on', 'Enabled · Developer capabilities controlled independently below')
+            : t('settings.dev_mode_off', 'Disabled · Showing User Code and standard settings only (Recommended)');
+        }
+        syncSecurityUI();
+      }
+
+      function applyMainConfigResponse(resp) {
+        if (!resp) return;
+        const m = resp.main || {};
+        if (m.security) {
+          secState.enabled = Boolean(m.security.enabled);
+          secState.plan_a = Boolean(m.security.plan_a);
+          secState.plan_b = Boolean(m.security.plan_b);
+        }
+        if (typeof resp.has_password === 'boolean') secState.has_password = resp.has_password;
+        if (typeof resp.security_unlocked === 'boolean') secState.unlocked = resp.security_unlocked;
+        if (typeof resp.security_expires_at === 'string') secState.expires_at = resp.security_expires_at;
+        syncDevModeUI(m.defaults && m.defaults.developer_mode, m.defaults && m.defaults.developer_features);
+      }
+
+      // General, Developer & Database
+      async function renderGeneralAndDB() {
+        const [cfgResp, infoResp] = await Promise.all([window.CMAPI.getConfig(), window.CMAPI.getSystemInfo()]);
+        const m = cfgResp.main || {};
+        const pkgSel = document.getElementById('cfg-default-pkg');
+        pkgSel.innerHTML = '';
+        ((ctx && ctx.packages) || []).forEach(function (p) {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name + ' (' + p.id + ')';
+          if (m.defaults && m.defaults.package === p.id) opt.selected = true;
+          pkgSel.appendChild(opt);
+        });
+        document.getElementById('cfg-timeout-ms').value = (m.runtime && m.runtime.timeout_ms) || 5000;
+        document.getElementById('cfg-compile-timeout-ms').value = (m.runtime && m.runtime.compile_timeout_ms) || 10000;
+        document.getElementById('cfg-max-steps').value = (m.runtime && m.runtime.max_steps) || 2000;
+        applyMainConfigResponse(cfgResp);
+
+        const db = (infoResp && infoResp.database) || {};
+        document.getElementById('cm-settings-db-kv').innerHTML =
+          '<span class="cm-kv-key">Database Path</span><span class="cm-kv-val">' + window.CodingMerchant.escapeHTML(db.db_path || 'data/merchant.db') + '</span>' +
+          '<span class="cm-kv-key">Run History Count</span><span class="cm-kv-val">' + (db.run_history_count || 0) + '</span>' +
+          '<span class="cm-kv-key">Saved Drafts Count</span><span class="cm-kv-val">' + (db.drafts_count || 0) + '</span>';
+      }
+
+      if (secMasterBtn) {
+        secMasterBtn.addEventListener('click', async function () {
+          const nextEnabled = !secState.enabled;
+          if (!nextEnabled) {
+            const ok = await ensureSecurityUnlocked();
+            if (!ok) return;
+          }
+          secMasterBtn.disabled = true;
+          try {
+            const resp = await window.CMAPI.updateConfig({ security: { enabled: nextEnabled } });
+            applyMainConfigResponse(resp);
+            flashStatus(t('settings.saved', 'Saved'));
+          } catch (err) {
+            if (err && err.code === 'AUTH_REQUIRED') {
+              secState.unlocked = false;
+              syncSecurityUI();
+              const ok = await ensureSecurityUnlocked();
+              if (ok) {
+                const resp = await window.CMAPI.updateConfig({ security: { enabled: nextEnabled } });
+                applyMainConfigResponse(resp);
+                flashStatus(t('settings.saved', 'Saved'));
+              }
+            } else {
+              flashStatus((err && err.message) || 'Error', true);
+            }
+          } finally {
+            secMasterBtn.disabled = false;
+          }
+        });
+      }
+
+      async function handlePlanToggle(planKey, inputEl) {
+        if (!secState.enabled || !devModeEnabled || !devFeatures.custom_security) {
+          syncSecurityUI();
+          return;
+        }
+        const nextVal = !!inputEl.checked;
+        const ok = await ensureSecurityUnlocked();
+        if (!ok) {
+          syncSecurityUI();
+          return;
+        }
+        const patch = { security: {} };
+        patch.security[planKey] = nextVal;
+        try {
+          const resp = await window.CMAPI.updateConfig(patch);
+          applyMainConfigResponse(resp);
+          flashStatus(t('settings.saved', 'Saved'));
+        } catch (err) {
+          flashStatus((err && err.message) || 'Forbidden', true);
+          syncSecurityUI();
+        }
+      }
+      if (secPlanAInput) secPlanAInput.addEventListener('change', function () { handlePlanToggle('plan_a', secPlanAInput); });
+      if (secPlanBInput) secPlanBInput.addEventListener('change', function () { handlePlanToggle('plan_b', secPlanBInput); });
+
+      const secPwdMsg = document.getElementById('cm-sec-pwd-msg');
+      document.getElementById('cm-sec-save-pwd-btn').addEventListener('click', async function () {
+        secPwdMsg.textContent = '';
+        const curPwd = document.getElementById('sec-cur-pwd').value;
+        const newPwd = document.getElementById('sec-new-pwd').value;
+        const confirmPwd = document.getElementById('sec-confirm-pwd').value;
+        if (!newPwd.trim()) {
+          secPwdMsg.textContent = t('security.modal_placeholder', '请输入安全保护密码');
+          return;
+        }
+        if (newPwd !== confirmPwd) {
+          secPwdMsg.textContent = '两次输入的密码不一致 / Passwords do not match';
+          return;
+        }
+        try {
+          const resp = await window.CMAPI.updateSecurityPassword({
+            current_password: curPwd,
+            new_password: newPwd
+          });
+          secState.has_password = Boolean(resp.has_password);
+          secState.unlocked = Boolean(resp.unlocked);
+          secState.expires_at = resp.expires_at || '';
+          document.getElementById('sec-cur-pwd').value = '';
+          document.getElementById('sec-new-pwd').value = '';
+          document.getElementById('sec-confirm-pwd').value = '';
+          syncSecurityUI();
+          flashStatus(t('settings.saved', 'Saved'));
+        } catch (err) {
+          secPwdMsg.textContent = (err && err.message) || 'Failed';
+        }
+      });
+
+      if (secClearPwdBtn) {
+        secClearPwdBtn.addEventListener('click', async function () {
+          secPwdMsg.textContent = '';
+          const ok = await ensureSecurityUnlocked();
+          if (!ok) return;
+          try {
+            const resp = await window.CMAPI.updateSecurityPassword({ clear: true });
+            secState.has_password = Boolean(resp.has_password);
+            secState.unlocked = Boolean(resp.unlocked);
+            secState.expires_at = '';
+            document.getElementById('sec-cur-pwd').value = '';
+            document.getElementById('sec-new-pwd').value = '';
+            document.getElementById('sec-confirm-pwd').value = '';
+            syncSecurityUI();
+            flashStatus(t('settings.saved', 'Saved'));
+          } catch (err) {
+            secPwdMsg.textContent = (err && err.message) || 'Failed';
+          }
+        });
+      }
+
+      if (secLockBtn) {
+        secLockBtn.addEventListener('click', async function () {
+          await window.CMAPI.lockSecurity();
+          secState.unlocked = false;
+          secState.expires_at = '';
+          syncSecurityUI();
+          flashStatus(t('security.cookie_locked', 'Locked'));
+        });
+      }
+
+      if (devMasterBtn) {
+        devMasterBtn.addEventListener('click', async function () {
+          const nextVal = !devModeEnabled;
+          if (nextVal) {
+            const ok = await ensureSecurityUnlocked();
+            if (!ok) return;
+          }
+          devMasterBtn.disabled = true;
+          try {
+            const resp = await window.CMAPI.updateConfig({ developer_mode: nextVal });
+            applyMainConfigResponse(resp);
+            flashStatus(t('settings.saved', 'Saved'));
+          } catch (err) {
+            if (err && err.code === 'AUTH_REQUIRED') {
+              secState.unlocked = false;
+              syncSecurityUI();
+              const ok = await ensureSecurityUnlocked();
+              if (ok) {
+                const resp = await window.CMAPI.updateConfig({ developer_mode: nextVal });
+                applyMainConfigResponse(resp);
+                flashStatus(t('settings.saved', 'Saved'));
+              }
+            } else {
+              flashStatus((err && err.message) || 'Error', true);
+            }
+          } finally {
+            devMasterBtn.disabled = false;
+          }
+        });
+      }
+
+      Object.keys(featureInputs).forEach(function (key) {
+        const input = featureInputs[key];
+        if (!input) return;
+        input.addEventListener('change', async function () {
+          if (!devModeEnabled) return;
+          const nextVal = !!input.checked;
+          if (key === 'custom_security') {
+            const ok = await ensureSecurityUnlocked();
+            if (!ok) {
+              input.checked = !nextVal;
+              return;
+            }
+          }
+          devFeatures[key] = nextVal;
+          const patch = { developer_features: {} };
+          patch.developer_features[key] = nextVal;
+          try {
+            const resp = await window.CMAPI.updateConfig(patch);
+            applyMainConfigResponse(resp);
+            flashStatus(t('settings.saved', 'Saved'));
+          } catch (err) {
+            flashStatus((err && err.message) || 'Error', true);
+            renderGeneralAndDB();
+          }
+        });
+      });
+
+      if (reloadSetupBtn) {
+        reloadSetupBtn.addEventListener('click', async function () {
+          if (!devModeEnabled) return;
+          const ok = await ensureSecurityUnlocked();
+          if (!ok) return;
+          try {
+            await window.CMAPI.resetSetup();
+            window.location.href = '/setup';
+          } catch (err) {
+            flashStatus((err && err.message) || 'Error', true);
+          }
+        });
+      }
+
+      document.getElementById('cm-save-general-btn').addEventListener('click', async function () {
+        await window.CMAPI.updateConfig({
+          package: document.getElementById('cfg-default-pkg').value,
+          timeout_ms: Number(document.getElementById('cfg-timeout-ms').value),
+          compile_timeout_ms: Number(document.getElementById('cfg-compile-timeout-ms').value),
+          max_steps: Number(document.getElementById('cfg-max-steps').value)
+        });
+        flashStatus(t('settings.saved', 'Saved'));
+      });
+
+      document.getElementById('cm-clear-history-btn').addEventListener('click', async function () {
+        await window.CMAPI.clearHistory();
+        flashStatus(t('settings.cleared', 'History cleared'));
+        renderGeneralAndDB();
+      });
+
+      await Promise.all([renderThemes(), renderExtensions(), renderLanguages(), renderGeneralAndDB()]);
+    })();
+  </script>
+</body>
+</html>

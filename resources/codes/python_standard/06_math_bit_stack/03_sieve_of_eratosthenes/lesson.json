@@ -1,0 +1,51 @@
+{
+  "title": "Sieve of Eratosthenes (埃拉托斯特尼筛法)",
+  "title_i18n": {
+    "zh_cn": "埃拉托斯特尼素数筛 (Sieve of Eratosthenes)",
+    "zh_tw": "埃拉托斯特尼質數篩 (Sieve of Eratosthenes)",
+    "en_us": "Sieve of Eratosthenes"
+  },
+  "description": "Mark multiples of each prime p starting from p*p as composite to enumerate all primes in O(n log log n).",
+  "difficulty": "Intermediate",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "mark": [
+      5
+    ],
+    "set": [
+      7
+    ],
+    "done": [
+      9
+    ]
+  },
+  "tags": [
+    "math",
+    "primes",
+    "sieve"
+  ]
+}

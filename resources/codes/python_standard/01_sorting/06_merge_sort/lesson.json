@@ -1,0 +1,50 @@
+{
+  "title": "Merge Sort (归并排序)",
+  "title_i18n": {
+    "zh_cn": "归并排序 (Merge Sort)",
+    "zh_tw": "合併排序 (Merge Sort)",
+    "en_us": "Merge Sort"
+  },
+  "description": "Stable divide-and-conquer algorithm splitting the array recursively and merging sorted halves.",
+  "difficulty": "Intermediate",
+  "entry": "main.py",
+  "user_entry": "user.py",
+  "language": "Python",
+  "default_input": [
+    38,
+    27,
+    43,
+    3,
+    9,
+    82,
+    10
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "mark": [
+      4
+    ],
+    "compare": [
+      11
+    ],
+    "set": [
+      12,
+      14,
+      16
+    ],
+    "sorted": [
+      17
+    ],
+    "done": [
+      17
+    ]
+  },
+  "tags": [
+    "sorting",
+    "divide-and-conquer",
+    "stable"
+  ]
+}

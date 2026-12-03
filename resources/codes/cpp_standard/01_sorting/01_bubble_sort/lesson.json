@@ -5,10 +5,43 @@
     "zh_tw": "氣泡排序 (Bubble Sort)",
     "en_us": "Bubble Sort"
   },
-  "description": "Repeatedly step through the array, compare adjacent elements, and swap them if they are in the wrong order.",
+  "description": "Repeatedly step through the array, compare adjacent elements, and swap them if out of order.",
   "difficulty": "Beginner",
   "entry": "main.cpp",
+  "user_entry": "user.cpp",
   "language": "C++",
-  "default_input": [64, 34, 25, 12, 22, 11, 90],
-  "tags": ["sorting", "O(n^2)", "in-place"]
+  "default_input": [
+    64,
+    34,
+    25,
+    12,
+    22,
+    11,
+    90
+  ],
+  "line_map": {
+    "init": [
+      4,
+      5
+    ],
+    "sorted": [
+      6,
+      14
+    ],
+    "compare": [
+      9
+    ],
+    "swap": [
+      10,
+      11
+    ],
+    "done": [
+      16
+    ]
+  },
+  "tags": [
+    "sorting",
+    "O(n^2)",
+    "in-place"
+  ]
 }

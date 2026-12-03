@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Coding Merchant</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+  <header class="cm-appbar">
+    <div class="cm-appbar-left">
+      <button id="cm-drawer-toggle" class="cm-icon-btn" title="Navigation menu" aria-label="Navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+      <a class="cm-logo" href="/">
+        <img class="cm-logo-img" src="/assets/logo.jpg" alt="Coding Merchant">
+        <span data-i18n="app.title">Coding Merchant</span>
+      </a>
+    </div>
+
+    <div class="cm-omnibox-wrap">
+      <div class="cm-omnibox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--cm-text-muted);flex-shrink:0;"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input id="cm-omnibox-input" type="text" data-i18n-placeholder="gcp.search_placeholder" placeholder="Search algorithms, packages, API docs ( / )" autocomplete="off">
+        <span class="cm-omnibox-kbd">/</span>
+      </div>
+      <div id="cm-omnibox-dropdown" class="cm-omnibox-dropdown"></div>
+    </div>
+
+    <div class="cm-appbar-right">
+      <div id="cm-extension-appbar-slot" class="cm-ext-slot"></div>
+      <a class="cm-icon-btn" href="/settings" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="cm-gcp-shell">
+    <aside class="cm-drawer">
+      <div class="cm-drawer-section" data-i18n="gcp.drawer_core">核心控制台</div>
+      <a class="cm-drawer-item" href="/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span data-i18n="nav.home">云端概览</span>
+      </a>
+      <a class="cm-drawer-item" href="/workspace">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+        <span data-i18n="nav.workspace">算法工作台</span>
+      </a>
+      <a class="cm-drawer-item" href="/docs">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        <span data-i18n="nav.docs">开发文档</span>
+      </a>
+
+      <div class="cm-drawer-divider"></div>
+      <div class="cm-drawer-section" data-i18n="gcp.drawer_resources">平台与系统</div>
+      <a class="cm-drawer-item" href="/settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
+        <span data-i18n="nav.settings">设置</span>
+      </a>
+      <a class="cm-drawer-item active" href="/about">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span data-i18n="nav.about">关于</span>
+      </a>
+    </aside>
+
+    <div class="cm-gcp-main">
+      <div class="cm-subheader">
+        <div>
+          <h1 class="cm-subheader-title" data-i18n="about.title">关于 Coding Merchant</h1>
+          <div class="cm-meta-strip" data-i18n="about.subtitle">程序元信息、系统运行环境、SQLite 数据库状态与已探测工具链</div>
+        </div>
+        <div class="cm-hero-actions">
+          <a class="cm-btn" href="/settings" data-i18n="nav.settings">设置</a>
+          <a class="cm-btn cm-btn-primary" href="/" data-i18n="common.back_home">返回首页</a>
+        </div>
+      </div>
+
+      <main class="cm-container">
+        <section class="cm-about-hero">
+          <img class="cm-about-logo" src="/assets/logo.jpg" alt="Coding Merchant">
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
+              <h2 style="margin:0;font-size:20px;font-weight:600;" id="cm-about-name">Coding Merchant</h2>
+              <span class="cm-brand-badge" id="cm-about-channel">v20261203 - Alpha</span>
+              <span class="cm-chip cm-chip-ok">Zero-CGO Pure Go</span>
+            </div>
+            <p style="margin:0;color:var(--cm-text-secondary);" data-i18n="app.subtitle">算法过程动态演示与沙盒实验平台</p>
+          </div>
+        </section>
+
+        <section class="cm-info-grid">
+          <div class="cm-card">
+            <div class="cm-widget-header">
+              <span data-i18n="about.app_card">程序元信息与技术栈</span>
+            </div>
+            <div id="cm-about-app-kv" class="cm-kv-list"></div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-widget-header">
+              <span data-i18n="about.env_card">系统与运行环境</span>
+              <span class="cm-chip cm-chip-ok" id="cm-about-uptime">Online</span>
+            </div>
+            <div id="cm-about-env-kv" class="cm-kv-list"></div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-widget-header">
+              <span data-i18n="about.db_card">SQLite 存储统计 (modernc.org/sqlite)</span>
+            </div>
+            <div id="cm-about-db-kv" class="cm-kv-list"></div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-widget-header">
+              <span data-i18n="about.toolchains_card">已探测语言工具链</span>
+            </div>
+            <div id="cm-about-toolchains" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      const ctx = await window.CodingMerchant.ready;
+      const info = (ctx && ctx.info) || await window.CMAPI.getSystemInfo();
+      if (!info) return;
+
+      document.getElementById('cm-about-name').textContent = info.app.name;
+      document.getElementById('cm-about-channel').textContent = info.app_tag || (info.app.channel + ' · Build ' + info.app.build);
+      document.getElementById('cm-about-uptime').textContent = 'Uptime ' + info.uptime_seconds + 's';
+
+      document.getElementById('cm-about-app-kv').innerHTML =
+        '<span class="cm-kv-key">Program</span><span class="cm-kv-val">' + info.app.name + '</span>' +
+        '<span class="cm-kv-key">Version</span><span class="cm-kv-val">' + (info.app_tag || 'v20261203 - Alpha') + '</span>' +
+        '<span class="cm-kv-key">Channel</span><span class="cm-kv-val">' + info.app.channel + '</span>' +
+        '<span class="cm-kv-key">Build</span><span class="cm-kv-val">' + info.app.build + '</span>' +
+        '<span class="cm-kv-key">Backend</span><span class="cm-kv-val">Golang (CGO_ENABLED=0)</span>' +
+        '<span class="cm-kv-key">Frontend</span><span class="cm-kv-val">Native HTML + CSS + JS</span>' +
+        '<span class="cm-kv-key">Active Theme</span><span class="cm-kv-val">' + (info.defaults ? info.defaults.theme : '-') + '</span>' +
+        '<span class="cm-kv-key">Active Language</span><span class="cm-kv-val">' + (info.defaults ? info.defaults.language : '-') + '</span>';
+
+      document.getElementById('cm-about-env-kv').innerHTML =
+        '<span class="cm-kv-key">OS / Arch</span><span class="cm-kv-val">' + info.os + ' / ' + info.arch + '</span>' +
+        '<span class="cm-kv-key">Platform Key</span><span class="cm-kv-val">' + info.platform + '</span>' +
+        '<span class="cm-kv-key">Go Toolchain</span><span class="cm-kv-val">' + info.go_version + '</span>' +
+        '<span class="cm-kv-key">HTTP Port</span><span class="cm-kv-val">' + info.port + '</span>' +
+        '<span class="cm-kv-key">Supported Targets</span><span class="cm-kv-val">windows/linux × amd64/arm64</span>';
+
+      const db = info.database || {};
+      const sizeKB = Math.round((db.size_bytes || 0) / 1024);
+      document.getElementById('cm-about-db-kv').innerHTML =
+        '<span class="cm-kv-key">File</span><span class="cm-kv-val" title="' + (db.db_path || '') + '">data/merchant.db (' + sizeKB + ' KB)</span>' +
+        '<span class="cm-kv-key">run_history</span><span class="cm-kv-val">' + (db.run_history_count || 0) + ' rows</span>' +
+        '<span class="cm-kv-key">code_drafts</span><span class="cm-kv-val">' + (db.drafts_count || 0) + ' rows</span>' +
+        '<span class="cm-kv-key">lesson_progress</span><span class="cm-kv-val">' + (db.progress_count || 0) + ' rows</span>' +
+        '<span class="cm-kv-key">settings</span><span class="cm-kv-val">' + (db.settings_count || 0) + ' rows</span>';
+
+      const tcWrap = document.getElementById('cm-about-toolchains');
+      const tc = info.toolchains || {};
+      tcWrap.innerHTML = '';
+      Object.keys(tc).forEach(function (k) {
+        const item = tc[k];
+        const row = document.createElement('div');
+        row.className = 'cm-toolchain-row';
+
+        const meta = document.createElement('div');
+        meta.className = 'cm-toolchain-meta';
+
+        const nameEl = document.createElement('strong');
+        nameEl.textContent = k.toUpperCase();
+
+        const pathEl = document.createElement('span');
+        pathEl.className = 'cm-toolchain-path';
+        pathEl.textContent = item.path || 'not detected (builtin fallback for C++)';
+
+        meta.appendChild(nameEl);
+        meta.appendChild(pathEl);
+
+        const chip = document.createElement('span');
+        chip.className = 'cm-chip ' + (item.available ? 'cm-chip-ok' : 'cm-chip-warn');
+        chip.style.flexShrink = '0';
+        chip.textContent = item.available ? (item.source || 'Ready') : 'Unavailable';
+
+        row.appendChild(meta);
+        row.appendChild(chip);
+        tcWrap.appendChild(row);
+      });
+    })();
+  </script>
+</body>
+</html>

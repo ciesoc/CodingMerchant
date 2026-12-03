@@ -1,0 +1,42 @@
+{
+  "title": "Two-Pointer Reverse Array (双指针原地反转)",
+  "title_i18n": {
+    "zh_cn": "双指针原地反转 (Reverse Array)",
+    "zh_tw": "雙指標原地反轉 (Reverse Array)",
+    "en_us": "Two-Pointer Array Reverse"
+  },
+  "description": "Swap symmetric elements from both ends converging toward the center in O(1) space.",
+  "difficulty": "Beginner",
+  "entry": "main.c",
+  "user_entry": "user.c",
+  "language": "C",
+  "default_input": [
+    10,
+    22,
+    35,
+    47,
+    58,
+    69,
+    81
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "compare": [
+      3
+    ],
+    "swap": [
+      4
+    ],
+    "done": [
+      8
+    ]
+  },
+  "tags": [
+    "two-pointers",
+    "in-place",
+    "O(n)"
+  ]
+}

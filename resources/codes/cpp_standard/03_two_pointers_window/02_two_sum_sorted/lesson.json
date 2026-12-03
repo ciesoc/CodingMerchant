@@ -1,0 +1,48 @@
+{
+  "title": "Two Sum II - Sorted (有序两数之和)",
+  "title_i18n": {
+    "zh_cn": "有序两数之和 (Two Sum Sorted)",
+    "zh_tw": "有序兩數之和 (Two Sum Sorted)",
+    "en_us": "Two Sum II (Sorted Array)"
+  },
+  "description": "Use left and right converging pointers on a sorted array to find a pair summing to target.",
+  "difficulty": "Beginner",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    2,
+    7,
+    11,
+    15,
+    19,
+    24,
+    30
+  ],
+  "line_map": {
+    "init": [
+      4,
+      5
+    ],
+    "compare": [
+      7,
+      8
+    ],
+    "sorted": [
+      9
+    ],
+    "done": [
+      9,
+      16
+    ],
+    "mark": [
+      11,
+      13
+    ]
+  },
+  "tags": [
+    "two-pointers",
+    "searching",
+    "O(n)"
+  ]
+}

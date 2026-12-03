@@ -58,6 +58,47 @@ inline void emit_vec(std::ostringstream& os, const std::vector<int>& v) {
     os << "]";
 }
 
+struct TreeNode {
+    int id;
+    int parent;
+    std::string side;
+    std::string label;
+    std::string value;
+    std::string state;
+    int depth;
+};
+
+inline void trace_tree(
+    const std::string& type,
+    const std::vector<int>& arr,
+    const std::string& root_label,
+    const std::vector<TreeNode>& nodes,
+    int active_id,
+    const std::string& message = ""
+) {
+    int step = ++step_counter();
+    std::ostringstream os;
+    os << "__CM_TRACE__:{\"step\":" << step
+       << ",\"type\":\"" << escape_json(type) << "\""
+       << ",\"array\":";
+    emit_vec(os, arr);
+    os << ",\"active\":[],\"sorted\":[],\"pivot\":-1"
+       << ",\"tree\":{\"root_label\":\"" << escape_json(root_label)
+       << "\",\"active_id\":" << active_id << ",\"nodes\":[";
+    for (size_t i = 0; i < nodes.size(); ++i) {
+        if (i > 0) os << ",";
+        os << "{\"id\":" << nodes[i].id
+           << ",\"parent\":" << nodes[i].parent
+           << ",\"side\":\"" << escape_json(nodes[i].side) << "\""
+           << ",\"label\":\"" << escape_json(nodes[i].label) << "\""
+           << ",\"value\":\"" << escape_json(nodes[i].value) << "\""
+           << ",\"state\":\"" << escape_json(nodes[i].state) << "\""
+           << ",\"depth\":" << nodes[i].depth << "}";
+    }
+    os << "]},\"message\":\"" << escape_json(message) << "\"}";
+    std::cout << os.str() << "\n";
+}
+
 inline void trace(
     const std::string& type,
     const std::vector<int>& arr,

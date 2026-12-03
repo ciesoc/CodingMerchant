@@ -1,0 +1,45 @@
+{
+  "title": "Lower Bound (下界二分搜索)",
+  "title_i18n": {
+    "zh_cn": "下界二分搜索 (Lower Bound)",
+    "zh_tw": "下界二分搜尋 (Lower Bound)",
+    "en_us": "Lower Bound Binary Search"
+  },
+  "description": "Find the first index i where arr[i] >= target in a sorted array with duplicates.",
+  "difficulty": "Intermediate",
+  "entry": "main.c",
+  "user_entry": "user.c",
+  "language": "C",
+  "default_input": [
+    2,
+    5,
+    5,
+    5,
+    8,
+    12,
+    16,
+    23
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "compare": [
+      4,
+      5
+    ],
+    "mark": [
+      6,
+      8
+    ],
+    "done": [
+      11
+    ]
+  },
+  "tags": [
+    "binary-search",
+    "boundary",
+    "O(log n)"
+  ]
+}

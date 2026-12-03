@@ -1,7 +1,7 @@
 # Coding Merchant — Engineering Criterion & Architectural Contract
 
 > **Program**: `Coding Merchant`  
-> **Channel**: `Canary`  
+> **Channel**: `Alpha` (`v20261203 - Alpha`)  
 > **Internal Build**: `20261203`  
 > **Status**: Single Source of Truth for All Iterations
 
@@ -80,7 +80,7 @@ Coding-Merchant/
 ## 3. Configuration & Resource Contracts
 
 ### 3.1 `configs/main.json`
-- `app`: `{ "name": "Coding Merchant", "channel": "Canary", "build": "20261203" }`
+- `app`: `{ "name": "Coding Merchant", "channel": "Alpha", "build": "20261203" }`
 - `server`: `{ "host": "0.0.0.0", "port": 7963 }`
 - `runtime`: `{ "timeout_ms": 5000, "compile_timeout_ms": 10000, "max_steps": 2000, "max_output_bytes": 262144, "sandbox_dir": "data/sandbox" }`
 - `defaults`: `{ "language": "zh_cn", "theme": "Pure", "package": "cpp_standard" }`

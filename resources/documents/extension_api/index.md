@@ -22,7 +22,7 @@ resources/extensions/<your_plugin_id>/
   "name": "Welcome Badge",
   "version": "v1.0.0",
   "author": "Ciesoc",
-  "description": "Displays a Canary build greeting pill in the App Bar.",
+  "description": "Displays the active build version pill in the App Bar.",
   "enabled": true,
   "permissions": ["ui:appbar", "storage:kv", "hooks:runner"],
   "hooks": {

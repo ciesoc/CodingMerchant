@@ -1,0 +1,43 @@
+{
+  "title": "House Robber DP (打家劫舍动态规划)",
+  "title_i18n": {
+    "zh_cn": "打家劫舍动态规划 (House Robber)",
+    "zh_tw": "打家劫舍動態規劃 (House Robber)",
+    "en_us": "House Robber DP"
+  },
+  "description": "Choose between robbing current house (dp[i-2] + val[i]) or skipping (dp[i-1]) without triggering adjacent alarms.",
+  "difficulty": "Intermediate",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    2,
+    7,
+    9,
+    3,
+    1,
+    8,
+    4
+  ],
+  "line_map": {
+    "init": [
+      4,
+      5
+    ],
+    "set": [
+      9,
+      12
+    ],
+    "compare": [
+      11
+    ],
+    "done": [
+      14
+    ]
+  },
+  "tags": [
+    "dp",
+    "decision",
+    "O(n)"
+  ]
+}

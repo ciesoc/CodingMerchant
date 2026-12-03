@@ -1,0 +1,42 @@
+{
+  "title": "Prefix Sum (前缀和)",
+  "title_i18n": {
+    "zh_cn": "一维前缀和 (Prefix Sum)",
+    "zh_tw": "一維前綴和 (Prefix Sum)",
+    "en_us": "1D Prefix Sum"
+  },
+  "description": "Precompute cumulative sums so any range sum [L..R] can be answered in O(1) time.",
+  "difficulty": "Beginner",
+  "entry": "main.cpp",
+  "user_entry": "user.cpp",
+  "language": "C++",
+  "default_input": [
+    3,
+    6,
+    2,
+    8,
+    5,
+    1,
+    7
+  ],
+  "line_map": {
+    "init": [
+      3,
+      4
+    ],
+    "compare": [
+      6
+    ],
+    "set": [
+      7
+    ],
+    "done": [
+      9
+    ]
+  },
+  "tags": [
+    "prefix-sum",
+    "array",
+    "O(n)"
+  ]
+}

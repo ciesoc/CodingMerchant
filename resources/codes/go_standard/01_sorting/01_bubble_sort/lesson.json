@@ -8,7 +8,15 @@
   "description": "Real sandboxed Go execution using the cmtracer probe package.",
   "difficulty": "Beginner",
   "entry": "main.go",
+  "user_entry": "user.go",
   "language": "Go",
   "default_input": [55, 19, 82, 31, 47, 8, 63],
+  "line_map": {
+    "init": [3, 4],
+    "compare": [8],
+    "swap": [9, 10],
+    "sorted": [5, 13],
+    "done": [17]
+  },
   "tags": ["go", "sorting", "cmtracer"]
 }

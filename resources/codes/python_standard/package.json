@@ -1,0 +1,9 @@
+{
+  "name": "Python Standard Algorithms",
+  "language": "Python",
+  "version": "v2.0",
+  "author": "Ciesoc",
+  "description": "32 essential algorithms in Python 3 aligned with the C++ curriculum.",
+  "icon": "PY",
+  "color": "#146c2e"
+}

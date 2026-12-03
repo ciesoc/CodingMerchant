@@ -1,0 +1,47 @@
+{
+  "title": "Kadane's Max Subarray Sum (最大子数组和)",
+  "title_i18n": {
+    "zh_cn": "最大子数组和 (Kadane's Algorithm)",
+    "zh_tw": "最大子陣列和 (Kadane's Algorithm)",
+    "en_us": "Kadane's Maximum Subarray"
+  },
+  "description": "Decide at each index whether to extend the running subarray or restart fresh in O(n) time.",
+  "difficulty": "Intermediate",
+  "entry": "main.c",
+  "user_entry": "user.c",
+  "language": "C",
+  "default_input": [
+    -2,
+    1,
+    -3,
+    4,
+    -1,
+    2,
+    1,
+    -5,
+    4
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "compare": [
+      4
+    ],
+    "mark": [
+      5
+    ],
+    "sorted": [
+      9
+    ],
+    "done": [
+      11
+    ]
+  },
+  "tags": [
+    "greedy",
+    "dp",
+    "O(n)"
+  ]
+}

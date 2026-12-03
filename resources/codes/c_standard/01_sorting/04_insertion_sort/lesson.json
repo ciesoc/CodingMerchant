@@ -1,0 +1,49 @@
+{
+  "title": "Insertion Sort (插入排序)",
+  "title_i18n": {
+    "zh_cn": "插入排序 (Insertion Sort)",
+    "zh_tw": "插入排序 (Insertion Sort)",
+    "en_us": "Insertion Sort"
+  },
+  "description": "Build the sorted prefix one element at a time by shifting larger elements to the right.",
+  "difficulty": "Beginner",
+  "entry": "main.c",
+  "user_entry": "user.c",
+  "language": "C",
+  "default_input": [
+    12,
+    11,
+    13,
+    5,
+    6,
+    20,
+    3
+  ],
+  "line_map": {
+    "init": [
+      1,
+      2
+    ],
+    "mark": [
+      3
+    ],
+    "compare": [
+      5
+    ],
+    "set": [
+      6,
+      9
+    ],
+    "sorted": [
+      9
+    ],
+    "done": [
+      11
+    ]
+  },
+  "tags": [
+    "sorting",
+    "O(n^2)",
+    "adaptive"
+  ]
+}

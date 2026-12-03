@@ -1,0 +1,49 @@
+{
+  "title": "Binary Search (二分查找)",
+  "title_i18n": {
+    "zh_cn": "二分查找 (Binary Search)",
+    "zh_tw": "二分查找 (Binary Search)",
+    "en_us": "Binary Search"
+  },
+  "description": "Halve the sorted search interval on each comparison in O(log n) time.",
+  "difficulty": "Beginner",
+  "entry": "Main.java",
+  "user_entry": "Solution.java",
+  "language": "Java",
+  "default_input": [
+    3,
+    9,
+    14,
+    21,
+    28,
+    35,
+    44,
+    57
+  ],
+  "line_map": {
+    "init": [
+      1,
+      3
+    ],
+    "compare": [
+      5,
+      6
+    ],
+    "sorted": [
+      7
+    ],
+    "done": [
+      7,
+      14
+    ],
+    "mark": [
+      9,
+      11
+    ]
+  },
+  "tags": [
+    "searching",
+    "binary-search",
+    "O(log n)"
+  ]
+}

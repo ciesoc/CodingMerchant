@@ -1,0 +1,38 @@
+{
+  "title": "Coin Change Minimum Coins (零钱兑换最少硬币)",
+  "title_i18n": {
+    "zh_cn": "零钱兑换最少硬币数 (Coin Change DP)",
+    "zh_tw": "零錢兌換最少硬幣數 (Coin Change DP)",
+    "en_us": "Coin Change (Minimum Coins DP)"
+  },
+  "description": "Bottom-up unbounded knapsack DP computing dp[a] = min(dp[a], dp[a - coin] + 1) up to amount 11.",
+  "difficulty": "Intermediate",
+  "entry": "Main.java",
+  "user_entry": "Solution.java",
+  "language": "Java",
+  "default_input": [
+    1,
+    2,
+    5
+  ],
+  "line_map": {
+    "init": [
+      1,
+      3
+    ],
+    "compare": [
+      8
+    ],
+    "set": [
+      9
+    ],
+    "done": [
+      13
+    ]
+  },
+  "tags": [
+    "dp",
+    "knapsack",
+    "O(amount*k)"
+  ]
+}

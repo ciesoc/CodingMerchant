@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+
+	"CodingMerchant/internal/security"
 )
 
 type ThemeMeta struct {
@@ -36,14 +38,17 @@ type LessonMeta struct {
 	Description  string            `json:"description"`
 	Difficulty   string            `json:"difficulty"`
 	Entry        string            `json:"entry"`
+	UserEntry    string            `json:"user_entry,omitempty"`
 	Language     string            `json:"language"`
 	DefaultInput []int             `json:"default_input"`
+	LineMap      map[string][]int  `json:"line_map,omitempty"`
 	Tags         []string          `json:"tags,omitempty"`
 }
 
 type LessonDetail struct {
 	LessonMeta
-	Code string `json:"code"`
+	Code     string `json:"code"`
+	UserCode string `json:"user_code"`
 }
 
 type UnitInfo struct {
@@ -178,8 +183,14 @@ func (l *Loader) LoadLanguages() ([]LanguagePack, error) {
 }
 
 func (l *Loader) LoadLanguage(code string) (LanguagePack, error) {
-	clean := filepath.Base(code)
-	path := filepath.Join(l.ResourcesDir(), "languages", clean+".json")
+	if !security.ValidateSafeID(code) {
+		return LanguagePack{}, fmt.Errorf("invalid language code")
+	}
+	baseDir := filepath.Join(l.ResourcesDir(), "languages")
+	path := filepath.Join(baseDir, code+".json")
+	if !security.ValidateWithinBase(baseDir, path) {
+		return LanguagePack{}, fmt.Errorf("invalid language path")
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return LanguagePack{}, err
@@ -188,7 +199,7 @@ func (l *Loader) LoadLanguage(code string) (LanguagePack, error) {
 	if err := json.Unmarshal(data, &pack); err != nil {
 		return LanguagePack{}, err
 	}
-	pack.Code = clean
+	pack.Code = code
 	if pack.Tokens == nil {
 		pack.Tokens = map[string]string{}
 	}
@@ -276,6 +287,9 @@ func (l *Loader) LoadCodePackages() ([]CodePackage, error) {
 						if lm.Entry == "" {
 							lm.Entry = inferEntryFile(filepath.Join(unitDir, lessonID), lm.Language)
 						}
+						if lm.UserEntry == "" {
+							lm.UserEntry = inferUserEntryFile(filepath.Join(unitDir, lessonID), lm.Language)
+						}
 						unit.Lessons = append(unit.Lessons, lm)
 						pkg.LessonCount++
 					}
@@ -295,11 +309,14 @@ func (l *Loader) LoadCodePackages() ([]CodePackage, error) {
 }
 
 func (l *Loader) LoadLessonDetail(pkgID, unitID, lessonID string) (LessonDetail, error) {
-	p := filepath.Base(pkgID)
-	u := filepath.Base(unitID)
-	ls := filepath.Base(lessonID)
-
-	lessonDir := filepath.Join(l.ResourcesDir(), "codes", p, u, ls)
+	if !security.ValidateSafeID(pkgID) || !security.ValidateSafeID(unitID) || !security.ValidateSafeID(lessonID) {
+		return LessonDetail{}, fmt.Errorf("invalid lesson identifier")
+	}
+	codesBase := filepath.Join(l.ResourcesDir(), "codes")
+	lessonDir := filepath.Join(codesBase, pkgID, unitID, lessonID)
+	if !security.ValidateWithinBase(codesBase, lessonDir) {
+		return LessonDetail{}, fmt.Errorf("invalid lesson path")
+	}
 	raw, err := os.ReadFile(filepath.Join(lessonDir, "lesson.json"))
 	if err != nil {
 		return LessonDetail{}, err
@@ -308,12 +325,12 @@ func (l *Loader) LoadLessonDetail(pkgID, unitID, lessonID string) (LessonDetail,
 	if err := json.Unmarshal(raw, &meta); err != nil {
 		return LessonDetail{}, err
 	}
-	meta.ID = ls
-	meta.UnitID = u
-	meta.PackageID = p
+	meta.ID = lessonID
+	meta.UnitID = unitID
+	meta.PackageID = pkgID
 
 	if meta.Language == "" {
-		if pkgRaw, err := os.ReadFile(filepath.Join(l.ResourcesDir(), "codes", p, "package.json")); err == nil {
+		if pkgRaw, err := os.ReadFile(filepath.Join(codesBase, pkgID, "package.json")); err == nil {
 			var pkg CodePackage
 			if json.Unmarshal(pkgRaw, &pkg) == nil {
 				meta.Language = pkg.Language
@@ -323,15 +340,26 @@ func (l *Loader) LoadLessonDetail(pkgID, unitID, lessonID string) (LessonDetail,
 	if meta.Entry == "" {
 		meta.Entry = inferEntryFile(lessonDir, meta.Language)
 	}
+	if meta.UserEntry == "" {
+		meta.UserEntry = inferUserEntryFile(lessonDir, meta.Language)
+	}
 
 	codeBytes, err := os.ReadFile(filepath.Join(lessonDir, filepath.Base(meta.Entry)))
 	if err != nil {
 		return LessonDetail{}, err
 	}
 
+	userCode := string(codeBytes)
+	if meta.UserEntry != "" {
+		if uBytes, err := os.ReadFile(filepath.Join(lessonDir, filepath.Base(meta.UserEntry))); err == nil {
+			userCode = string(uBytes)
+		}
+	}
+
 	return LessonDetail{
 		LessonMeta: meta,
 		Code:       string(codeBytes),
+		UserCode:   userCode,
 	}, nil
 }
 
@@ -407,19 +435,25 @@ func (l *Loader) LoadDocuments() ([]DocumentMeta, error) {
 }
 
 func (l *Loader) LoadDocument(id string) (DocumentDetail, error) {
-	clean := filepath.Base(id)
-	mdPath := filepath.Join(l.ResourcesDir(), "documents", clean, "index.md")
+	if !security.ValidateSafeID(id) {
+		return DocumentDetail{}, fmt.Errorf("invalid document id")
+	}
+	docsBase := filepath.Join(l.ResourcesDir(), "documents")
+	mdPath := filepath.Join(docsBase, id, "index.md")
+	if !security.ValidateWithinBase(docsBase, mdPath) {
+		return DocumentDetail{}, fmt.Errorf("invalid document path")
+	}
 	data, err := os.ReadFile(mdPath)
 	if err != nil {
 		return DocumentDetail{}, err
 	}
-	title, summary := extractMarkdownMeta(mdPath, humanizeDirName(clean))
+	title, summary := extractMarkdownMeta(mdPath, humanizeDirName(id))
 	return DocumentDetail{
 		DocumentMeta: DocumentMeta{
-			ID:      clean,
+			ID:      id,
 			Title:   title,
 			Summary: summary,
-			Path:    fmt.Sprintf("/resources/documents/%s/index.md", clean),
+			Path:    fmt.Sprintf("/resources/documents/%s/index.md", id),
 		},
 		Content: string(data),
 	}, nil
@@ -442,11 +476,15 @@ func humanizeDirName(s string) string {
 }
 
 func inferEntryFile(dir, lang string) string {
-	lower := strings.ToLower(lang)
-	candidates := []string{"main.cpp", "main.go", "main.js", "main.py"}
+	lower := strings.ToLower(strings.TrimSpace(lang))
+	candidates := []string{"main.cpp", "main.c", "main.go", "main.js", "main.py", "Main.java"}
 	switch {
 	case strings.Contains(lower, "c++") || lower == "cpp":
 		candidates = []string{"main.cpp", "main.cc"}
+	case lower == "c":
+		candidates = []string{"main.c"}
+	case strings.Contains(lower, "java"):
+		candidates = []string{"Main.java", "main.java"}
 	case strings.Contains(lower, "go"):
 		candidates = []string{"main.go"}
 	case strings.Contains(lower, "js") || strings.Contains(lower, "javascript"):
@@ -460,6 +498,31 @@ func inferEntryFile(dir, lang string) string {
 		}
 	}
 	return candidates[0]
+}
+
+func inferUserEntryFile(dir, lang string) string {
+	lower := strings.ToLower(strings.TrimSpace(lang))
+	candidates := []string{"user.cpp", "user.c", "user.go", "user.js", "user.py", "Solution.java", "user.java"}
+	switch {
+	case strings.Contains(lower, "c++") || lower == "cpp":
+		candidates = []string{"user.cpp", "user.cc"}
+	case lower == "c":
+		candidates = []string{"user.c"}
+	case strings.Contains(lower, "java"):
+		candidates = []string{"Solution.java", "user.java"}
+	case strings.Contains(lower, "go"):
+		candidates = []string{"user.go"}
+	case strings.Contains(lower, "js") || strings.Contains(lower, "javascript"):
+		candidates = []string{"user.js"}
+	case strings.Contains(lower, "py"):
+		candidates = []string{"user.py"}
+	}
+	for _, c := range candidates {
+		if _, err := os.Stat(filepath.Join(dir, c)); err == nil {
+			return c
+		}
+	}
+	return ""
 }
 
 func extractMarkdownMeta(path, fallbackTitle string) (string, string) {
