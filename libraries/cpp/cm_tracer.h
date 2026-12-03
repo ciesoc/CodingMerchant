@@ -124,12 +124,32 @@ inline void trace(
 
 } // namespace cm
 
-#define CM_INIT(arr, msg) cm::trace("init", (arr), {}, {}, -1, (msg))
-#define CM_COMPARE(arr, a, b, sorted, msg) cm::trace("compare", (arr), {(a), (b)}, (sorted), -1, (msg))
-#define CM_SWAP(arr, a, b, sorted, msg) cm::trace("swap", (arr), {(a), (b)}, (sorted), -1, (msg))
-#define CM_SET(arr, idx, sorted, msg) cm::trace("set", (arr), {(idx)}, (sorted), -1, (msg))
-#define CM_MARK(arr, idx, pivot, sorted, msg) cm::trace("mark", (arr), {(idx)}, (sorted), (pivot), (msg))
-#define CM_SORTED(arr, sorted, msg) cm::trace("sorted", (arr), {}, (sorted), -1, (msg))
-#define CM_DONE(arr, sorted, msg) cm::trace("done", (arr), {}, (sorted), -1, (msg))
+inline void CM_INIT(const std::vector<int>& arr, const std::string& msg = "") {
+    cm::trace("init", arr, {}, {}, -1, msg);
+}
+
+inline void CM_COMPARE(const std::vector<int>& arr, int a, int b, const std::vector<int>& sorted = {}, const std::string& msg = "") {
+    cm::trace("compare", arr, {a, b}, sorted, -1, msg);
+}
+
+inline void CM_SWAP(const std::vector<int>& arr, int a, int b, const std::vector<int>& sorted = {}, const std::string& msg = "") {
+    cm::trace("swap", arr, {a, b}, sorted, -1, msg);
+}
+
+inline void CM_SET(const std::vector<int>& arr, int idx, const std::vector<int>& sorted = {}, const std::string& msg = "") {
+    cm::trace("set", arr, {idx}, sorted, -1, msg);
+}
+
+inline void CM_MARK(const std::vector<int>& arr, int idx, int pivot = -1, const std::vector<int>& sorted = {}, const std::string& msg = "") {
+    cm::trace("mark", arr, {idx}, sorted, pivot, msg);
+}
+
+inline void CM_SORTED(const std::vector<int>& arr, const std::vector<int>& sorted = {}, const std::string& msg = "") {
+    cm::trace("sorted", arr, {}, sorted, -1, msg);
+}
+
+inline void CM_DONE(const std::vector<int>& arr, const std::vector<int>& sorted = {}, const std::string& msg = "") {
+    cm::trace("done", arr, {}, sorted, -1, msg);
+}
 
 #endif // CM_TRACER_H
