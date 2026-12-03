@@ -1,0 +1,88 @@
+name: Release Coding Merchant
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - 'canary-*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v20261203-canary)'
+        required: true
+        default: 'v20261203-canary'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run unit & integration tests (Zero-CGO)
+        env:
+          CGO_ENABLED: '0'
+        run: go test -v ./...
+
+      - name: Cross-compile all 4 platforms
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Package release bundles (binaries + web + resources + libraries)
+        id: package
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          fi
+          echo "release_tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+          mkdir -p release_assets
+          PLATFORMS=("windows_amd64" "windows_arm64" "linux_amd64" "linux_arm64")
+
+          for plat in "${PLATFORMS[@]}"; do
+            STAGE="stage_${plat}"
+            rm -rf "${STAGE}"
+            mkdir -p "${STAGE}"
+
+            cp dist/"${plat}"/* "${STAGE}/"
+            cp -r web resources libraries "${STAGE}/"
+
+            if [[ "${plat}" == windows_* ]]; then
+              OUT_FILE="coding-merchant-${TAG}-${plat}.zip"
+              (cd "${STAGE}" && zip -rq "../release_assets/${OUT_FILE}" .)
+            else
+              chmod +x "${STAGE}/coding-merchant" "${STAGE}/cm-cli"
+              OUT_FILE="coding-merchant-${TAG}-${plat}.tar.gz"
+              tar -C "${STAGE}" -czf "release_assets/${OUT_FILE}" .
+            fi
+            rm -rf "${STAGE}"
+          done
+
+          (cd release_assets && sha256sum * > SHA256SUMS.txt)
+          ls -lh release_assets/
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: coding-merchant-release
+          path: release_assets/*
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.package.outputs.release_tag }}
+          name: Coding Merchant ${{ steps.package.outputs.release_tag }}
+          prerelease: ${{ contains(steps.package.outputs.release_tag, 'canary') || contains(steps.package.outputs.release_tag, 'alpha') || contains(steps.package.outputs.release_tag, 'beta') }}
+          generate_release_notes: true
+          files: release_assets/*
