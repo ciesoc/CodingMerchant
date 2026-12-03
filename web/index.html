@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Merchant · Canary</title>
+  <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+  <header class="cm-appbar">
+    <div class="cm-appbar-left">
+      <a class="cm-logo" href="/">
+        <span class="cm-logo-mark">CM</span>
+        <span data-i18n="app.title">Coding Merchant</span>
+      </a>
+      <span class="cm-brand-badge">Canary · 20261203</span>
+      <nav class="cm-nav">
+        <a class="cm-nav-link active" href="/" data-i18n="nav.home">首页</a>
+        <a class="cm-nav-link" href="/workspace" data-i18n="nav.workspace">工作台</a>
+        <a class="cm-nav-link" href="/docs" data-i18n="nav.docs">开发文档</a>
+      </nav>
+    </div>
+    <div class="cm-appbar-right">
+      <div id="cm-extension-appbar-slot" class="cm-ext-slot"></div>
+      <label class="cm-select-group">
+        <span data-i18n="nav.theme">主题</span>
+        <select id="cm-theme-select" class="cm-select"></select>
+      </label>
+      <label class="cm-select-group">
+        <span data-i18n="nav.language">语言</span>
+        <select id="cm-lang-select" class="cm-select"></select>
+      </label>
+    </div>
+  </header>
+
+  <main class="cm-container">
+    <section class="cm-hero">
+      <div>
+        <h1 class="cm-hero-title" data-i18n="home.hero_title">选择算法语言包开始探索</h1>
+        <p class="cm-hero-desc" data-i18n="home.hero_desc">本地动态加载的算法课程矩阵 · 点击任意语言卡片进入交互式可视化工作台</p>
+      </div>
+      <div class="cm-hero-actions">
+        <a class="cm-btn cm-btn-lg" href="/docs" data-i18n="home.open_docs">开发文档</a>
+        <a id="cm-quick-launch-btn" class="cm-btn cm-btn-primary cm-btn-lg" href="/workspace" data-i18n="home.open_workspace">进入工作台</a>
+      </div>
+    </section>
+
+    <div class="cm-section-header">
+      <h2 class="cm-section-title" data-i18n="home.packages_heading">本地算法语言包</h2>
+    </div>
+    <section id="cm-packages-grid" class="cm-lang-grid"></section>
+
+    <div id="cm-extension-home-slot" style="margin-top:20px;"></div>
+
+    <div class="cm-section-header" style="margin-top:30px;">
+      <h2 class="cm-section-title" data-i18n="home.system_status">运行环境状态</h2>
+    </div>
+    <section class="cm-info-grid">
+      <div class="cm-card">
+        <div id="cm-sys-kv" class="cm-kv-list"></div>
+      </div>
+      <div class="cm-card">
+        <div style="font-weight:600;margin-bottom:10px;" data-i18n="home.extensions_heading">已加载扩展插件</div>
+        <div id="cm-ext-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      const ctx = await window.CodingMerchant.ready;
+      const t = window.CodingMerchant.t;
+
+      async function renderPackages() {
+        const resp = await window.CMAPI.getPackages();
+        const grid = document.getElementById('cm-packages-grid');
+        const pkgs = resp.packages || [];
+        if (pkgs.length === 0) {
+          grid.innerHTML = '<div class="cm-card">' + t('home.no_packages', 'No packages found') + '</div>';
+          return;
+        }
+        if (pkgs[0]) {
+          document.getElementById('cm-quick-launch-btn').href = '/workspace?pkg=' + encodeURIComponent(pkgs[0].id);
+        }
+        grid.innerHTML = '';
+        pkgs.forEach(function (pkg) {
+          const card = document.createElement('a');
+          card.className = 'cm-lang-card';
+          card.href = '/workspace?pkg=' + encodeURIComponent(pkg.id);
+
+          const color = pkg.color || '#1a73e8';
+          const iconText = pkg.icon || pkg.language || 'ALG';
+          const unitsLabel = (pkg.units || []).length + ' ' + t('home.units_count', 'Units');
+          const lessonsLabel = (pkg.lesson_count || 0) + ' ' + t('home.lessons_count', 'Lessons');
+
+          card.innerHTML =
+            '<div>' +
+              '<div class="cm-lang-card-top">' +
+                '<div class="cm-lang-icon" style="background:' + color + ';">' + iconText + '</div>' +
+                '<div style="flex:1;">' +
+                  '<h3 class="cm-lang-name">' + pkg.name + '</h3>' +
+                  '<div class="cm-lang-sub">' + pkg.language + ' · ' + pkg.version + ' · ' + (pkg.author || '') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<p class="cm-lang-desc">' + (pkg.description || '') + '</p>' +
+            '</div>' +
+            '<div class="cm-lang-footer">' +
+              '<span>' + unitsLabel + ' · ' + lessonsLabel + '</span>' +
+              '<span style="color:var(--cm-primary);font-weight:600;">' + t('home.open_workspace', 'Open Workspace') + ' →</span>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+      }
+
+      function renderSystem(info, exts) {
+        const kv = document.getElementById('cm-sys-kv');
+        const tc = (info && info.toolchains) || {};
+        const tcBadges = Object.keys(tc).map(function (k) {
+          const item = tc[k];
+          return '<span class="cm-chip ' + (item.available ? 'cm-chip-ok' : 'cm-chip-warn') + '">' +
+            k + ': ' + (item.available ? item.name : 'builtin/off') + '</span>';
+        }).join(' ');
+
+        kv.innerHTML =
+          '<span class="cm-kv-key">Platform</span><span class="cm-kv-val">' + info.platform + ' (' + info.go_version + ')</span>' +
+          '<span class="cm-kv-key">Port</span><span class="cm-kv-val">' + info.port + '</span>' +
+          '<span class="cm-kv-key">SQLite Runs</span><span class="cm-kv-val">' + (info.database ? info.database.run_history_count : 0) + '</span>' +
+          '<span class="cm-kv-key">Toolchains</span><span class="cm-kv-val">' + tcBadges + '</span>';
+
+        const extList = document.getElementById('cm-ext-list');
+        extList.innerHTML = '';
+        (exts || []).forEach(function (ext) {
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;';
+          row.innerHTML =
+            '<span><strong>' + ext.name + '</strong> <span style="color:var(--cm-text-muted);">' + ext.version + '</span></span>' +
+            '<span class="cm-chip ' + (ext.enabled ? 'cm-chip-ok' : '') + '">' + (ext.enabled ? 'Enabled' : 'Disabled') + '</span>';
+          extList.appendChild(row);
+        });
+      }
+
+      await renderPackages();
+      if (ctx) {
+        renderSystem(ctx.info, ctx.extensions);
+      }
+      document.addEventListener('cm:language-changed', renderPackages);
+    })();
+  </script>
+</body>
+</html>

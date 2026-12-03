@@ -1,0 +1,9 @@
+{
+  "name": "Go Standard Algorithms",
+  "language": "Go",
+  "version": "v1.0",
+  "author": "Ciesoc",
+  "description": "Pure Go algorithm implementations executed directly in sandboxed Go runtime with cmtracer.",
+  "icon": "Go",
+  "color": "#00add8"
+}

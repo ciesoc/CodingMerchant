@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Docs · Coding Merchant</title>
+  <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+  <header class="cm-appbar">
+    <div class="cm-appbar-left">
+      <a class="cm-logo" href="/">
+        <span class="cm-logo-mark">CM</span>
+        <span data-i18n="app.title">Coding Merchant</span>
+      </a>
+      <nav class="cm-nav">
+        <a class="cm-nav-link" href="/" data-i18n="nav.home">首页</a>
+        <a class="cm-nav-link" href="/workspace" data-i18n="nav.workspace">工作台</a>
+        <a class="cm-nav-link active" href="/docs" data-i18n="nav.docs">开发文档</a>
+      </nav>
+    </div>
+    <div class="cm-appbar-right">
+      <div id="cm-extension-appbar-slot" class="cm-ext-slot"></div>
+      <label class="cm-select-group">
+        <span data-i18n="nav.theme">主题</span>
+        <select id="cm-theme-select" class="cm-select"></select>
+      </label>
+      <label class="cm-select-group">
+        <span data-i18n="nav.language">语言</span>
+        <select id="cm-lang-select" class="cm-select"></select>
+      </label>
+    </div>
+  </header>
+
+  <div class="cm-docs-layout">
+    <aside class="cm-sidebar">
+      <div class="cm-sidebar-title" data-i18n="docs.sidebar">文档目录</div>
+      <div id="cm-docs-nav"></div>
+    </aside>
+    <main style="padding:0 24px 48px;">
+      <article id="cm-docs-content" class="cm-docs-paper" data-i18n="docs.loading">正在加载文档...</article>
+    </main>
+  </div>
+
+  <script src="/vendor/cm-highlight.js"></script>
+  <script src="/vendor/cm-markdown.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      await window.CodingMerchant.ready;
+      const listResp = await window.CMAPI.getDocuments();
+      const docs = listResp.documents || [];
+      const navEl = document.getElementById('cm-docs-nav');
+      const contentEl = document.getElementById('cm-docs-content');
+
+      let activeId = new URLSearchParams(window.location.search).get('doc') || (docs[0] && docs[0].id);
+
+      function renderNav() {
+        navEl.innerHTML = '';
+        docs.forEach(function (doc) {
+          const btn = document.createElement('button');
+          btn.className = 'cm-lesson-item' + (doc.id === activeId ? ' active' : '');
+          btn.textContent = doc.title;
+          btn.addEventListener('click', function () {
+            openDoc(doc.id);
+          });
+          navEl.appendChild(btn);
+        });
+      }
+
+      async function openDoc(id) {
+        if (!id) return;
+        activeId = id;
+        renderNav();
+        const detail = await window.CMAPI.getDocument(id);
+        contentEl.innerHTML = window.CMMarkdown.render(detail.content || '');
+      }
+
+      renderNav();
+      if (activeId) {
+        await openDoc(activeId);
+      } else {
+        contentEl.textContent = 'No documents found under resources/documents/.';
+      }
+    })();
+  </script>
+</body>
+</html>

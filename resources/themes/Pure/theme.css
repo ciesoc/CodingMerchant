@@ -1,0 +1,103 @@
+/*
+ * Theme: Pure (Google Cloud Platform Console MDUI Style)
+ * Author: Ciesoc · Version: v1.0
+ */
+
+:root {
+  /* GCP Surface & Background Palette */
+  --cm-bg-canvas: #f8f9fa;
+  --cm-bg-surface: #ffffff;
+  --cm-bg-surface-alt: #f1f3f4;
+  --cm-bg-elevated: #ffffff;
+  --cm-bg-hover: rgba(60, 64, 67, 0.04);
+  --cm-bg-active-pill: #e8f0fe;
+
+  /* GCP Text & Ink */
+  --cm-text-primary: #202124;
+  --cm-text-secondary: #5f6368;
+  --cm-text-muted: #80868b;
+  --cm-text-on-primary: #ffffff;
+
+  /* GCP Accent & Semantic Colors */
+  --cm-primary: #1a73e8;
+  --cm-primary-hover: #1765cc;
+  --cm-primary-subtle: #e8f0fe;
+  --cm-success: #1e8e3e;
+  --cm-success-subtle: #e6f4ea;
+  --cm-warning: #f9ab00;
+  --cm-warning-subtle: #fef7e0;
+  --cm-danger: #d93025;
+  --cm-danger-subtle: #fce8e6;
+  --cm-purple: #9334e6;
+  --cm-purple-subtle: #f3e8fd;
+
+  /* Borders, Radius & Shadows */
+  --cm-border: #dadce0;
+  --cm-border-subtle: #e8eaed;
+  --cm-radius-sm: 4px;
+  --cm-radius-md: 8px;
+  --cm-radius-lg: 12px;
+  --cm-radius-pill: 9999px;
+  --cm-shadow-xs: 0 1px 2px 0 rgba(60, 64, 67, 0.15), 0 1px 3px 1px rgba(60, 64, 67, 0.08);
+  --cm-shadow-sm: 0 1px 3px 0 rgba(60, 64, 67, 0.2), 0 4px 8px 3px rgba(60, 64, 67, 0.08);
+  --cm-shadow-appbar: 0 1px 2px 0 rgba(60, 64, 67, 0.12);
+
+  /* Typography */
+  --cm-font-sans: "Google Sans", "Roboto", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cm-font-mono: "JetBrains Mono", "Roboto Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+
+  /* Code Editor & Syntax Highlighting */
+  --cm-code-bg: #f8f9fa;
+  --cm-code-gutter: #f1f3f4;
+  --cm-code-text: #202124;
+  --cm-hl-keyword: #1967d2;
+  --cm-hl-string: #188038;
+  --cm-hl-comment: #80868b;
+  --cm-hl-number: #b06000;
+  --cm-hl-macro: #9334e6;
+  --cm-hl-meta: #c5221f;
+
+  /* Visualizer Stage Colors */
+  --cm-bar-default: #4285f4;
+  --cm-bar-compare: #f9ab00;
+  --cm-bar-swap: #ea4335;
+  --cm-bar-sorted: #34a853;
+  --cm-bar-pivot: #9334e6;
+}
+
+/* GCP App Bar Refinement */
+.cm-appbar {
+  background: var(--cm-bg-surface);
+  border-bottom: 1px solid var(--cm-border);
+  box-shadow: var(--cm-shadow-appbar);
+}
+
+.cm-brand-badge {
+  background: var(--cm-primary-subtle);
+  color: var(--cm-primary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* GCP Console Hero Card */
+.cm-lang-card {
+  border: 1px solid var(--cm-border);
+  background: var(--cm-bg-surface);
+  transition: box-shadow 180ms cubic-bezier(0.4, 0, 0.2, 1), border-color 180ms ease, transform 180ms ease;
+}
+
+.cm-lang-card:hover {
+  border-color: var(--cm-primary);
+  box-shadow: var(--cm-shadow-sm);
+  transform: translateY(-2px);
+}
+
+.cm-btn-primary {
+  background: var(--cm-primary);
+  color: var(--cm-text-on-primary);
+  box-shadow: 0 1px 2px rgba(26, 115, 232, 0.28);
+}
+
+.cm-btn-primary:hover {
+  background: var(--cm-primary-hover);
+}

@@ -1,0 +1,33 @@
+# Compiled binaries & build outputs
+/dist/
+/build/
+/bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+coding-merchant
+coding-merchant-*
+cm-cli
+cm-cli-*
+
+# Runtime SQLite database & sandbox
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+/data/*.db-journal
+/data/sandbox/
+/data/logs/
+
+# Go test & coverage artifacts
+*.test
+coverage.out
+
+# IDE & OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

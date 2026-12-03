@@ -1,0 +1,14 @@
+{
+  "title": "Bubble Sort in Go (冒泡排序)",
+  "title_i18n": {
+    "zh_cn": "Go 冒泡排序 (Bubble Sort)",
+    "zh_tw": "Go 氣泡排序 (Bubble Sort)",
+    "en_us": "Go Bubble Sort"
+  },
+  "description": "Real sandboxed Go execution using the cmtracer probe package.",
+  "difficulty": "Beginner",
+  "entry": "main.go",
+  "language": "Go",
+  "default_input": [55, 19, 82, 31, 47, 8, 63],
+  "tags": ["go", "sorting", "cmtracer"]
+}

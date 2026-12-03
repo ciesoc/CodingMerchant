@@ -1,0 +1,9 @@
+{
+  "name": "C++ Standard Algorithms",
+  "language": "C++",
+  "version": "v1.0",
+  "author": "Ciesoc",
+  "description": "Classic sorting and algorithmic thinking lessons instrumented with cm_tracer.h.",
+  "icon": "C++",
+  "color": "#1a73e8"
+}

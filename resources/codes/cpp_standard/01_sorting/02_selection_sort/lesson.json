@@ -1,0 +1,14 @@
+{
+  "title": "Selection Sort (选择排序)",
+  "title_i18n": {
+    "zh_cn": "选择排序 (Selection Sort)",
+    "zh_tw": "選擇排序 (Selection Sort)",
+    "en_us": "Selection Sort"
+  },
+  "description": "Find the minimum element from the unsorted region in each pass and swap it to the front.",
+  "difficulty": "Beginner",
+  "entry": "main.cpp",
+  "language": "C++",
+  "default_input": [29, 10, 14, 37, 13, 45, 8],
+  "tags": ["sorting", "O(n^2)", "selection"]
+}

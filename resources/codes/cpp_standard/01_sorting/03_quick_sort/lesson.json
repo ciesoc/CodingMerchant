@@ -1,0 +1,14 @@
+{
+  "title": "Quick Sort (快速排序)",
+  "title_i18n": {
+    "zh_cn": "快速排序 (Quick Sort)",
+    "zh_tw": "快速排序 (Quick Sort)",
+    "en_us": "Quick Sort"
+  },
+  "description": "Divide-and-conquer sorting algorithm using Lomuto partitioning around a pivot element.",
+  "difficulty": "Intermediate",
+  "entry": "main.cpp",
+  "language": "C++",
+  "default_input": [42, 17, 89, 23, 56, 11, 38, 70],
+  "tags": ["sorting", "O(n log n)", "divide-and-conquer"]
+}

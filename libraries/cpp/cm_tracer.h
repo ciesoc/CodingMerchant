@@ -1,0 +1,94 @@
+#ifndef CM_TRACER_H
+#define CM_TRACER_H
+
+#include <cstdlib>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+namespace cm {
+
+inline int& step_counter() {
+    static int s = 0;
+    return s;
+}
+
+inline std::vector<int> read_input(const std::vector<int>& fallback) {
+    const char* env = std::getenv("CM_INPUT");
+    if (!env || !*env) {
+        return fallback;
+    }
+    std::vector<int> out;
+    std::stringstream ss(env);
+    std::string item;
+    while (std::getline(ss, item, ',')) {
+        try {
+            if (!item.empty()) {
+                out.push_back(std::stoi(item));
+            }
+        } catch (...) {
+        }
+    }
+    return out.empty() ? fallback : out;
+}
+
+inline std::string escape_json(const std::string& s) {
+    std::string out;
+    out.reserve(s.size());
+    for (char c : s) {
+        switch (c) {
+            case '"': out += "\\\""; break;
+            case '\\': out += "\\\\"; break;
+            case '\n': out += "\\n"; break;
+            case '\r': out += "\\r"; break;
+            case '\t': out += "\\t"; break;
+            default: out += c; break;
+        }
+    }
+    return out;
+}
+
+inline void emit_vec(std::ostringstream& os, const std::vector<int>& v) {
+    os << "[";
+    for (size_t i = 0; i < v.size(); ++i) {
+        if (i > 0) os << ",";
+        os << v[i];
+    }
+    os << "]";
+}
+
+inline void trace(
+    const std::string& type,
+    const std::vector<int>& arr,
+    const std::vector<int>& active = {},
+    const std::vector<int>& sorted = {},
+    int pivot = -1,
+    const std::string& message = ""
+) {
+    int step = ++step_counter();
+    std::ostringstream os;
+    os << "__CM_TRACE__:{\"step\":" << step
+       << ",\"type\":\"" << escape_json(type) << "\""
+       << ",\"array\":";
+    emit_vec(os, arr);
+    os << ",\"active\":";
+    emit_vec(os, active);
+    os << ",\"sorted\":";
+    emit_vec(os, sorted);
+    os << ",\"pivot\":" << pivot
+       << ",\"message\":\"" << escape_json(message) << "\"}";
+    std::cout << os.str() << "\n";
+}
+
+} // namespace cm
+
+#define CM_INIT(arr, msg) cm::trace("init", (arr), {}, {}, -1, (msg))
+#define CM_COMPARE(arr, a, b, sorted, msg) cm::trace("compare", (arr), {(a), (b)}, (sorted), -1, (msg))
+#define CM_SWAP(arr, a, b, sorted, msg) cm::trace("swap", (arr), {(a), (b)}, (sorted), -1, (msg))
+#define CM_SET(arr, idx, sorted, msg) cm::trace("set", (arr), {(idx)}, (sorted), -1, (msg))
+#define CM_MARK(arr, idx, pivot, sorted, msg) cm::trace("mark", (arr), {(idx)}, (sorted), (pivot), (msg))
+#define CM_SORTED(arr, sorted, msg) cm::trace("sorted", (arr), {}, (sorted), -1, (msg))
+#define CM_DONE(arr, sorted, msg) cm::trace("done", (arr), {}, (sorted), -1, (msg))
+
+#endif // CM_TRACER_H

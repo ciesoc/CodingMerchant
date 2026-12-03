@@ -1,0 +1,8 @@
+{
+  "supported": [
+    "zh_cn",
+    "zh_tw",
+    "en_us"
+  ],
+  "default": "zh_cn"
+}

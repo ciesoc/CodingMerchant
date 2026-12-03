@@ -1,0 +1,23 @@
+# Enforce LF line endings across all platforms for consistent cross-platform builds and scripts
+* text=auto eol=lf
+
+*.go text eol=lf
+*.mod text eol=lf
+*.sum text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+
+# Binary files
+*.exe binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+*.db binary

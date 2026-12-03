@@ -1,0 +1,23 @@
+{
+  "app": {
+    "name": "Coding Merchant",
+    "channel": "Canary",
+    "build": "20261203"
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 7963
+  },
+  "runtime": {
+    "timeout_ms": 5000,
+    "compile_timeout_ms": 10000,
+    "max_steps": 2000,
+    "max_output_bytes": 262144,
+    "sandbox_dir": "data/sandbox"
+  },
+  "defaults": {
+    "language": "zh_cn",
+    "theme": "Pure",
+    "package": "cpp_standard"
+  }
+}
